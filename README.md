@@ -2,7 +2,7 @@
 
 Precision UI tokens, zero-dependency behavioral motion kernel, and React 19 interaction components built on `@base-ui/react`, `motion/react`, and Tailwind CSS v4.
 
-- **Showcase & Live Registry**: https://lu-mine.github.io/Lumetry/
+- **Showcase & Live Registry**: https://lumetry.xlumi.cn/
 - **License**: MIT
 
 ## Packages
@@ -57,8 +57,8 @@ pnpm add @lumetry/tokens @lumetry/motion-core
 
 Every `@lumetry/react` component is also published as standalone source JSON:
 
-- Index: `https://lu-mine.github.io/Lumetry/registry/index.json`
-- Full bundle: `https://lu-mine.github.io/Lumetry/registry/bundle.json`
+- Index: `https://lumetry.xlumi.cn/registry/index.json`
+- Full bundle: `https://lumetry.xlumi.cn/registry/bundle.json`
 - Or via npm package import: `@lumetry/react/registry` / `@lumetry/react/registry/bundle`
 
 ## Development

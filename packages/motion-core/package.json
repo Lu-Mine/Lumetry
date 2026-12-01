@@ -4,7 +4,7 @@
   "description": "Zero-dependency ESM behavioral motion kernel extracted from Synconym & xLumi: scene motion classification, hierarchical nav history, and motion preference resolution.",
   "license": "MIT",
   "author": "Lumine <avencess@outlook.com>",
-  "homepage": "https://lu-mine.github.io/Lumetry/",
+  "homepage": "https://lumetry.xlumi.cn/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Lu-Mine/Lumetry.git",

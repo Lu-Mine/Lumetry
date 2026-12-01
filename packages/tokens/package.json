@@ -4,7 +4,7 @@
   "description": "Framework-agnostic CSS design tokens, motion curves, CJK/Latin typography rhythm, and Tailwind v4 bridge for Lumetry.",
   "license": "MIT",
   "author": "Lumine <avencess@outlook.com>",
-  "homepage": "https://lu-mine.github.io/Lumetry/",
+  "homepage": "https://lumetry.xlumi.cn/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Lu-Mine/Lumetry.git",
