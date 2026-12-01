@@ -1,0 +1,81 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: "https://registry.npmjs.org"
+          cache: "pnpm"
+
+      - name: Verify synchronized package versions
+        shell: bash
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const pkgs = [
+              "packages/tokens/package.json",
+              "packages/motion-core/package.json",
+              "packages/react/package.json",
+            ].map((p) => JSON.parse(fs.readFileSync(p, "utf8")));
+            const versions = new Set(pkgs.map((p) => p.version));
+            if (versions.size !== 1) {
+              throw new Error("Package versions are not synchronized: " + pkgs.map((p) => `${p.name}@${p.version}`).join(", "));
+            }
+            const pkgVersion = pkgs[0].version;
+            const refName = process.env.GITHUB_REF_NAME || "";
+            if (process.env.GITHUB_REF_TYPE === "tag" && refName !== `v${pkgVersion}`) {
+              throw new Error(`Tag ${refName} does not match package version v${pkgVersion}`);
+            }
+            console.log(`Verified unified release version: v${pkgVersion}`);
+          '
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Test
+        run: pnpm test
+
+      - name: Build publishable packages
+        run: pnpm build:packages
+
+      - name: Publish packages to npm
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: pnpm -r --filter "./packages/*" publish --access public --no-git-checks --provenance
+
+      - name: Create GitHub Release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            --title "Lumetry ${GITHUB_REF_NAME}" \
+            --generate-notes

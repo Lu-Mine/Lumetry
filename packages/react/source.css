@@ -1,0 +1,7 @@
+/* ==========================================================================
+   @lumetry/react — Tailwind CSS v4 Source-Only Bridge
+   Use this instead of `@lumetry/react/styles.css` when providing a custom
+   theme file on top of `@lumetry/tokens/base.css`.
+   ========================================================================== */
+
+@source "./dist";

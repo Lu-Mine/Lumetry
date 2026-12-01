@@ -1,0 +1,36 @@
+{
+  "name": "popover",
+  "title": "Popover",
+  "batch": "C",
+  "category": "overlays",
+  "description": "Floating portal popover with directional enter and exit transitions.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "internalDependencies": [
+    "utils"
+  ],
+  "tokens": [
+    "--lm-dur-1",
+    "--lm-ease-out",
+    "--lm-ink",
+    "--lm-ink-secondary",
+    "--lm-leading-body",
+    "--lm-line",
+    "--lm-popover",
+    "--lm-radius-lg",
+    "--lm-shadow-md",
+    "--lm-z-popover"
+  ],
+  "cssHelpers": [],
+  "provenance": "Polumix / Orrery (rewritten)",
+  "license": "MIT",
+  "targetPath": "src/components/ui/popover.tsx",
+  "registryFile": "registry/items/popover.json",
+  "files": [
+    {
+      "path": "src/components/ui/popover.tsx",
+      "content": "\"use client\";\n\nimport { Popover as PopoverPrimitive } from \"@base-ui/react/popover\";\nimport { cn } from \"@/lib/utils\";\n\nconst Popover = PopoverPrimitive.Root;\nconst PopoverTrigger = PopoverPrimitive.Trigger;\nconst PopoverClose = PopoverPrimitive.Close;\n\nfunction PopoverTitle({ className, ...props }: PopoverPrimitive.Title.Props) {\n  return (\n    <PopoverPrimitive.Title\n      data-slot=\"popover-title\"\n      className={cn(\"font-display text-sm font-semibold text-ink\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction PopoverDescription({\n  className,\n  ...props\n}: PopoverPrimitive.Description.Props) {\n  return (\n    <PopoverPrimitive.Description\n      data-slot=\"popover-description\"\n      className={cn(\n        \"text-xs leading-[var(--lm-leading-body)] text-ink-secondary\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport type PopoverSide =\n  | NonNullable<PopoverPrimitive.Positioner.Props[\"side\"]>\n  | \"auto\";\n\nexport type PopoverContentProps = PopoverPrimitive.Popup.Props &\n  Pick<\n    PopoverPrimitive.Positioner.Props,\n    \"align\" | \"alignOffset\" | \"sideOffset\" | \"collisionAvoidance\" | \"collisionPadding\"\n  > & {\n    side?: PopoverSide;\n  };\n\nconst AUTO_COLLISION_AVOIDANCE: NonNullable<\n  PopoverPrimitive.Positioner.Props[\"collisionAvoidance\"]\n> = {\n  side: \"flip\",\n  align: \"shift\",\n  fallbackAxisSide: \"end\",\n};\n\nfunction PopoverContent({\n  className,\n  side = \"bottom\",\n  sideOffset = 6,\n  align = \"center\",\n  alignOffset = 0,\n  collisionAvoidance,\n  collisionPadding,\n  children,\n  ...props\n}: PopoverContentProps) {\n  const isAuto = side === \"auto\";\n  const resolvedSide: NonNullable<PopoverPrimitive.Positioner.Props[\"side\"]> =\n    isAuto ? \"bottom\" : side;\n  const resolvedCollisionAvoidance =\n    collisionAvoidance ?? (isAuto ? AUTO_COLLISION_AVOIDANCE : undefined);\n  const resolvedCollisionPadding =\n    collisionPadding ?? (isAuto ? 8 : undefined);\n\n  return (\n    <PopoverPrimitive.Portal>\n      <PopoverPrimitive.Positioner\n        side={resolvedSide}\n        sideOffset={sideOffset}\n        align={align}\n        alignOffset={alignOffset}\n        collisionAvoidance={resolvedCollisionAvoidance}\n        collisionPadding={resolvedCollisionPadding}\n        className=\"isolate z-[var(--lm-z-popover)] outline-none\"\n      >\n        <PopoverPrimitive.Popup\n          data-slot=\"popover-content\"\n          data-side-mode={isAuto ? \"auto\" : \"fixed\"}\n          data-reduced-motion=\"fade\"\n          className={cn(\n            \"w-72 max-w-[calc(100vw-2rem)] origin-[var(--transform-origin)] rounded-lg border border-line bg-popover p-4 text-ink shadow-[var(--lm-shadow-md)] outline-none transition-[opacity,scale,translate] duration-[var(--lm-dur-1)] ease-[var(--lm-ease-out)]\",\n            \"data-[starting-style]:scale-95 data-[starting-style]:opacity-0 data-[ending-style]:scale-95 data-[ending-style]:opacity-0\",\n            \"data-[side=bottom]:data-[starting-style]:-translate-y-1 data-[side=bottom]:data-[ending-style]:-translate-y-1\",\n            \"data-[side=top]:data-[starting-style]:translate-y-1 data-[side=top]:data-[ending-style]:translate-y-1\",\n            \"data-[side=left]:data-[starting-style]:translate-x-1 data-[side=left]:data-[ending-style]:translate-x-1\",\n            \"data-[side=right]:data-[starting-style]:-translate-x-1 data-[side=right]:data-[ending-style]:-translate-x-1\",\n            className,\n          )}\n          {...props}\n        >\n          {children}\n        </PopoverPrimitive.Popup>\n      </PopoverPrimitive.Positioner>\n    </PopoverPrimitive.Portal>\n  );\n}\n\nexport {\n  Popover,\n  PopoverClose,\n  PopoverContent,\n  PopoverDescription,\n  PopoverTitle,\n  PopoverTrigger,\n};\n"
+    }
+  ]
+}

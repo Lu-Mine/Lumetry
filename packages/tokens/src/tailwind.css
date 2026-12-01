@@ -1,0 +1,60 @@
+/* ==========================================================================
+   @lumetry/tokens — Tailwind CSS v4 @theme Bridge
+   Import this AFTER `@import "tailwindcss";` in Tailwind v4 projects.
+   ========================================================================== */
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  /* Semantic Colors */
+  --color-bg: var(--lm-bg);
+  --color-bg-subtle: var(--lm-bg-subtle);
+  --color-surface: var(--lm-surface);
+  --color-surface-hover: var(--lm-surface-hover);
+  --color-popover: var(--lm-popover);
+  --color-scrim: var(--lm-scrim);
+
+  --color-ink: var(--lm-ink);
+  --color-ink-secondary: var(--lm-ink-secondary);
+  --color-muted: var(--lm-muted);
+
+  --color-line: var(--lm-line);
+  --color-line-strong: var(--lm-line-strong);
+
+  --color-accent: var(--lm-accent);
+  --color-accent-hover: var(--lm-accent-hover);
+  --color-accent-ink: var(--lm-accent-ink);
+  --color-accent-soft: var(--lm-accent-soft);
+  --color-ring: var(--lm-ring);
+
+  --color-danger: var(--lm-danger);
+  --color-danger-soft: var(--lm-danger-soft);
+  --color-success: var(--lm-success);
+  --color-success-soft: var(--lm-success-soft);
+  --color-warning: var(--lm-warning);
+  --color-warning-soft: var(--lm-warning-soft);
+
+  /* Font Families */
+  --font-sans: var(--lm-font-sans);
+  --font-display: var(--lm-font-display);
+  --font-serif: var(--lm-font-serif);
+  --font-mono: var(--lm-font-mono);
+
+  /* Radii */
+  --radius-xs: var(--lm-radius-xs);
+  --radius-sm: var(--lm-radius-sm);
+  --radius-md: var(--lm-radius-md);
+  --radius-lg: var(--lm-radius-lg);
+  --radius-xl: var(--lm-radius-xl);
+  --radius-pill: var(--lm-radius-pill);
+
+  /* Shadows */
+  --shadow-lm-sm: var(--lm-shadow-sm);
+  --shadow-lm-md: var(--lm-shadow-md);
+  --shadow-lm-lg: var(--lm-shadow-lg);
+
+  /* Motion Timing Functions */
+  --ease-lm-out: var(--lm-ease-out);
+  --ease-lm-in-out: var(--lm-ease-in-out);
+  --ease-lm-snappy: var(--lm-ease-snappy);
+}

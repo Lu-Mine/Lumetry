@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build & Framework outputs
+.next/
+dist/
+build/
+out/
+*.tsbuildinfo
+apps/showcase/public/registry/
+
+# Environment & Local files
+.env
+.env.local
+.env.*.local
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*

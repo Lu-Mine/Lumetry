@@ -1,0 +1,47 @@
+{
+  "name": "badge",
+  "title": "Badge",
+  "batch": "A",
+  "category": "basics",
+  "description": "Compact status and category pill supporting custom render elements.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "internalDependencies": [
+    "utils"
+  ],
+  "tokens": [
+    "--lm-accent",
+    "--lm-accent-ink",
+    "--lm-accent-soft",
+    "--lm-bg",
+    "--lm-bg-subtle",
+    "--lm-danger",
+    "--lm-danger-soft",
+    "--lm-dur-1",
+    "--lm-ease-snappy",
+    "--lm-ink",
+    "--lm-ink-secondary",
+    "--lm-line",
+    "--lm-line-strong",
+    "--lm-radius-pill",
+    "--lm-ring",
+    "--lm-success",
+    "--lm-success-soft",
+    "--lm-surface",
+    "--lm-warning",
+    "--lm-warning-soft"
+  ],
+  "cssHelpers": [],
+  "provenance": "Polumix",
+  "license": "MIT",
+  "targetPath": "src/components/ui/badge.tsx",
+  "registryFile": "registry/items/badge.json",
+  "files": [
+    {
+      "path": "src/components/ui/badge.tsx",
+      "content": "import { mergeProps } from \"@base-ui/react/merge-props\";\nimport { useRender } from \"@base-ui/react/use-render\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"@/lib/utils\";\n\nconst badgeVariants = cva(\n  \"group/badge inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-pill border border-transparent px-2.5 py-0.5 text-xs font-medium whitespace-nowrap transition-colors duration-[var(--lm-dur-1)] ease-[var(--lm-ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring [&>svg]:pointer-events-none [&>svg]:size-3!\",\n  {\n    variants: {\n      variant: {\n        default: \"bg-accent text-accent-ink\",\n        soft: \"bg-accent-soft text-accent\",\n        secondary: \"bg-bg-subtle text-ink-secondary\",\n        outline: \"border-line-strong bg-surface text-ink-secondary\",\n        destructive: \"bg-danger-soft text-danger\",\n        success: \"bg-success-soft text-success\",\n        warning: \"bg-warning-soft text-warning\",\n      },\n    },\n    defaultVariants: {\n      variant: \"default\",\n    },\n  },\n);\n\ntype BadgeProps = useRender.ComponentProps<\"span\"> &\n  VariantProps<typeof badgeVariants>;\n\nfunction Badge({\n  className,\n  variant = \"default\",\n  render,\n  ...props\n}: BadgeProps) {\n  return useRender({\n    defaultTagName: \"span\",\n    props: mergeProps<\"span\">(\n      {\n        className: cn(badgeVariants({ variant }), className),\n      },\n      props,\n    ),\n    render,\n    state: {\n      slot: \"badge\",\n      variant,\n    },\n  });\n}\n\nexport { Badge, badgeVariants, type BadgeProps };\n"
+    }
+  ]
+}

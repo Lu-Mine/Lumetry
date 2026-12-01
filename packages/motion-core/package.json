@@ -1,0 +1,61 @@
+{
+  "name": "@lumetry/motion-core",
+  "version": "0.1.0",
+  "description": "Zero-dependency ESM behavioral motion kernel extracted from Synconym & xLumi: scene motion classification, hierarchical nav history, and motion preference resolution.",
+  "license": "MIT",
+  "author": "Lumine <avencess@outlook.com>",
+  "homepage": "https://lu-mine.github.io/Lumetry/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lu-Mine/Lumetry.git",
+    "directory": "packages/motion-core"
+  },
+  "bugs": {
+    "url": "https://github.com/Lu-Mine/Lumetry/issues"
+  },
+  "keywords": [
+    "lumetry",
+    "motion",
+    "animation",
+    "reduced-motion",
+    "navigation-history",
+    "esm"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./scene-motion": {
+      "types": "./dist/scene-motion.d.ts",
+      "import": "./dist/scene-motion.js"
+    },
+    "./nav-history": {
+      "types": "./dist/nav-history.d.ts",
+      "import": "./dist/nav-history.js"
+    },
+    "./motion-preference": {
+      "types": "./dist/motion-preference.d.ts",
+      "import": "./dist/motion-preference.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "pnpm build && node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.0"
+  }
+}

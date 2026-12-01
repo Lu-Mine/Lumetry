@@ -1,0 +1,50 @@
+{
+  "name": "select",
+  "title": "Select",
+  "batch": "C",
+  "category": "forms",
+  "description": "Accessible dropdown select with portal positioning and keyboard navigation.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "internalDependencies": [
+    "utils"
+  ],
+  "tokens": [
+    "--lm-accent",
+    "--lm-accent-soft",
+    "--lm-bg",
+    "--lm-bg-subtle",
+    "--lm-danger",
+    "--lm-dur-1",
+    "--lm-dur-instant",
+    "--lm-ease-out",
+    "--lm-ease-snappy",
+    "--lm-ink",
+    "--lm-line",
+    "--lm-line-strong",
+    "--lm-muted",
+    "--lm-popover",
+    "--lm-radius-lg",
+    "--lm-radius-md",
+    "--lm-radius-sm",
+    "--lm-ring",
+    "--lm-shadow-md",
+    "--lm-shadow-sm",
+    "--lm-surface",
+    "--lm-surface-hover",
+    "--lm-z-popover"
+  ],
+  "cssHelpers": [],
+  "provenance": "Polumix (rewritten)",
+  "license": "MIT",
+  "targetPath": "src/components/ui/select.tsx",
+  "registryFile": "registry/items/select.json",
+  "files": [
+    {
+      "path": "src/components/ui/select.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { Select as SelectPrimitive } from \"@base-ui/react/select\";\nimport { Check, ChevronDown, ChevronUp } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nconst Select = SelectPrimitive.Root;\n\nfunction SelectGroup({ className, ...props }: SelectPrimitive.Group.Props) {\n  return (\n    <SelectPrimitive.Group\n      data-slot=\"select-group\"\n      className={cn(\"scroll-my-1 p-0.5\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {\n  return (\n    <SelectPrimitive.Value\n      data-slot=\"select-value\"\n      className={cn(\n        \"flex flex-1 truncate text-left data-[placeholder]:text-muted\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport interface SelectTriggerProps extends SelectPrimitive.Trigger.Props {\n  size?: \"sm\" | \"default\" | \"lg\";\n}\n\nfunction SelectTrigger({\n  className,\n  size = \"default\",\n  children,\n  ...props\n}: SelectTriggerProps) {\n  return (\n    <SelectPrimitive.Trigger\n      data-slot=\"select-trigger\"\n      data-size={size}\n      className={cn(\n        \"group/select-trigger flex w-fit min-w-0 cursor-pointer items-center justify-between gap-2 border border-line-strong bg-surface text-sm text-ink whitespace-nowrap shadow-[var(--lm-shadow-sm)] transition-[border-color,box-shadow,background-color] duration-[var(--lm-dur-1)] ease-[var(--lm-ease-snappy)] outline-none select-none\",\n        \"data-[size=default]:h-9 data-[size=default]:rounded-md data-[size=default]:px-3\",\n        \"data-[size=sm]:h-8 data-[size=sm]:rounded-sm data-[size=sm]:px-2.5 data-[size=sm]:text-xs\",\n        \"data-[size=lg]:h-10 data-[size=lg]:rounded-md data-[size=lg]:px-3.5 data-[size=lg]:text-sm\",\n        \"hover:bg-surface-hover focus-visible:border-accent focus-visible:ring-3 focus-visible:ring-ring data-[popup-open]:border-accent\",\n        \"aria-invalid:border-danger aria-invalid:ring-3 aria-invalid:ring-danger/25\",\n        \"data-[placeholder]:text-muted data-[disabled]:pointer-events-none data-[disabled]:cursor-not-allowed data-[disabled]:bg-bg-subtle data-[disabled]:opacity-50\",\n        \"[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4\",\n        className,\n      )}\n      {...props}\n    >\n      {children}\n      <SelectPrimitive.Icon className=\"ml-auto inline-flex items-center text-muted transition-transform duration-[var(--lm-dur-1)] ease-[var(--lm-ease-snappy)] data-[popup-open]:rotate-180\">\n        <ChevronDown className=\"size-4\" aria-hidden=\"true\" />\n      </SelectPrimitive.Icon>\n    </SelectPrimitive.Trigger>\n  );\n}\n\nexport type SelectContentProps = SelectPrimitive.Popup.Props &\n  Pick<\n    SelectPrimitive.Positioner.Props,\n    \"align\" | \"alignOffset\" | \"side\" | \"sideOffset\" | \"alignItemWithTrigger\"\n  >;\n\nfunction SelectContent({\n  className,\n  children,\n  side = \"bottom\",\n  sideOffset = 4,\n  align = \"center\",\n  alignOffset = 0,\n  alignItemWithTrigger = false,\n  ...props\n}: SelectContentProps) {\n  return (\n    <SelectPrimitive.Portal>\n      <SelectPrimitive.Positioner\n        side={side}\n        sideOffset={sideOffset}\n        align={align}\n        alignOffset={alignOffset}\n        alignItemWithTrigger={alignItemWithTrigger}\n        className=\"isolate z-[var(--lm-z-popover)] outline-none\"\n      >\n        <SelectPrimitive.Popup\n          data-slot=\"select-content\"\n          data-reduced-motion=\"fade\"\n          className={cn(\n            \"relative max-h-[var(--available-height)] min-w-[max(9rem,var(--anchor-width))] origin-[var(--transform-origin)] overflow-x-hidden overflow-y-auto rounded-lg border border-line bg-popover p-1 text-ink shadow-[var(--lm-shadow-md)] outline-none transition-[opacity,scale,translate] duration-[var(--lm-dur-1)] ease-[var(--lm-ease-out)]\",\n            \"data-[starting-style]:scale-95 data-[starting-style]:opacity-0 data-[ending-style]:scale-95 data-[ending-style]:opacity-0\",\n            \"data-[side=bottom]:data-[starting-style]:-translate-y-1 data-[side=bottom]:data-[ending-style]:-translate-y-1\",\n            \"data-[side=top]:data-[starting-style]:translate-y-1 data-[side=top]:data-[ending-style]:translate-y-1\",\n            \"data-[side=left]:data-[starting-style]:translate-x-1 data-[side=left]:data-[ending-style]:translate-x-1\",\n            \"data-[side=right]:data-[starting-style]:-translate-x-1 data-[side=right]:data-[ending-style]:-translate-x-1\",\n            className,\n          )}\n          {...props}\n        >\n          <SelectScrollUpButton />\n          <SelectPrimitive.List className=\"space-y-0.5\">\n            {children}\n          </SelectPrimitive.List>\n          <SelectScrollDownButton />\n        </SelectPrimitive.Popup>\n      </SelectPrimitive.Positioner>\n    </SelectPrimitive.Portal>\n  );\n}\n\nfunction SelectLabel({\n  className,\n  ...props\n}: SelectPrimitive.GroupLabel.Props) {\n  return (\n    <SelectPrimitive.GroupLabel\n      data-slot=\"select-label\"\n      className={cn(\"px-2 py-1 text-xs font-medium text-muted\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction SelectItem({\n  className,\n  children,\n  ...props\n}: SelectPrimitive.Item.Props) {\n  return (\n    <SelectPrimitive.Item\n      data-slot=\"select-item\"\n      className={cn(\n        \"relative flex w-full cursor-default items-center gap-2 rounded-sm py-1.5 pr-8 pl-2.5 text-sm text-ink outline-none select-none transition-colors duration-[var(--lm-dur-instant)] ease-[var(--lm-ease-snappy)]\",\n        \"data-[highlighted]:bg-accent-soft data-[highlighted]:text-accent\",\n        \"data-[selected]:font-medium\",\n        \"data-[disabled]:pointer-events-none data-[disabled]:opacity-50\",\n        \"[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4\",\n        className,\n      )}\n      {...props}\n    >\n      <SelectPrimitive.ItemText className=\"flex flex-1 items-center gap-2 truncate\">\n        {children}\n      </SelectPrimitive.ItemText>\n      <SelectPrimitive.ItemIndicator className=\"pointer-events-none absolute right-2 flex size-4 items-center justify-center text-accent\">\n        <Check className=\"size-3.5\" aria-hidden=\"true\" />\n      </SelectPrimitive.ItemIndicator>\n    </SelectPrimitive.Item>\n  );\n}\n\nfunction SelectSeparator({\n  className,\n  ...props\n}: SelectPrimitive.Separator.Props) {\n  return (\n    <SelectPrimitive.Separator\n      data-slot=\"select-separator\"\n      className={cn(\"pointer-events-none -mx-1 my-1 h-px bg-line\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction SelectScrollUpButton({\n  className,\n  ...props\n}: SelectPrimitive.ScrollUpArrow.Props) {\n  return (\n    <SelectPrimitive.ScrollUpArrow\n      data-slot=\"select-scroll-up-button\"\n      className={cn(\n        \"flex w-full cursor-default items-center justify-center bg-popover py-1 text-muted\",\n        className,\n      )}\n      {...props}\n    >\n      <ChevronUp className=\"size-3.5\" aria-hidden=\"true\" />\n    </SelectPrimitive.ScrollUpArrow>\n  );\n}\n\nfunction SelectScrollDownButton({\n  className,\n  ...props\n}: SelectPrimitive.ScrollDownArrow.Props) {\n  return (\n    <SelectPrimitive.ScrollDownArrow\n      data-slot=\"select-scroll-down-button\"\n      className={cn(\n        \"flex w-full cursor-default items-center justify-center bg-popover py-1 text-muted\",\n        className,\n      )}\n      {...props}\n    >\n      <ChevronDown className=\"size-3.5\" aria-hidden=\"true\" />\n    </SelectPrimitive.ScrollDownArrow>\n  );\n}\n\nexport {\n  Select,\n  SelectContent,\n  SelectGroup,\n  SelectItem,\n  SelectLabel,\n  SelectScrollDownButton,\n  SelectScrollUpButton,\n  SelectSeparator,\n  SelectTrigger,\n  SelectValue,\n};\n"
+    }
+  ]
+}

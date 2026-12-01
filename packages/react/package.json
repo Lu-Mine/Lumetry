@@ -1,0 +1,219 @@
+{
+  "name": "@lumetry/react",
+  "version": "0.1.0",
+  "description": "Lumetry React 19 UI primitives & interaction components built on @base-ui/react, motion/react, and @lumetry/tokens.",
+  "license": "MIT",
+  "author": "Lumine <avencess@outlook.com>",
+  "homepage": "https://lu-mine.github.io/Lumetry/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lu-Mine/Lumetry.git",
+    "directory": "packages/react"
+  },
+  "bugs": {
+    "url": "https://github.com/Lu-Mine/Lumetry/issues"
+  },
+  "keywords": [
+    "lumetry",
+    "react",
+    "ui",
+    "components",
+    "base-ui",
+    "tailwindcss",
+    "motion",
+    "design-system"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist",
+    "registry",
+    "styles.css",
+    "source.css",
+    "README.md",
+    "LICENSE",
+    "NOTICE.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./styles.css",
+    "./source.css": "./source.css",
+    "./utils": {
+      "types": "./dist/lib/utils.d.ts",
+      "import": "./dist/lib/utils.js"
+    },
+    "./motion-preference": {
+      "types": "./dist/lib/motion-preference.d.ts",
+      "import": "./dist/lib/motion-preference.js"
+    },
+    "./registry": "./registry/index.json",
+    "./registry/bundle": "./registry/bundle.json",
+    "./button": {
+      "types": "./dist/components/button.d.ts",
+      "import": "./dist/components/button.js"
+    },
+    "./badge": {
+      "types": "./dist/components/badge.d.ts",
+      "import": "./dist/components/badge.js"
+    },
+    "./card": {
+      "types": "./dist/components/card.d.ts",
+      "import": "./dist/components/card.js"
+    },
+    "./tabs": {
+      "types": "./dist/components/tabs.d.ts",
+      "import": "./dist/components/tabs.js"
+    },
+    "./collapsible-card": {
+      "types": "./dist/components/collapsible-card.d.ts",
+      "import": "./dist/components/collapsible-card.js"
+    },
+    "./motion-provider": {
+      "types": "./dist/components/motion-provider.d.ts",
+      "import": "./dist/components/motion-provider.js"
+    },
+    "./theme-toggle": {
+      "types": "./dist/components/theme-toggle.d.ts",
+      "import": "./dist/components/theme-toggle.js"
+    },
+    "./sliding-number": {
+      "types": "./dist/components/sliding-number.d.ts",
+      "import": "./dist/components/sliding-number.js"
+    },
+    "./dialog": {
+      "types": "./dist/components/dialog.d.ts",
+      "import": "./dist/components/dialog.js"
+    },
+    "./otp-input": {
+      "types": "./dist/components/otp-input.d.ts",
+      "import": "./dist/components/otp-input.js"
+    },
+    "./floating-dock": {
+      "types": "./dist/components/floating-dock.d.ts",
+      "import": "./dist/components/floating-dock.js"
+    },
+    "./selection-popover": {
+      "types": "./dist/components/selection-popover.d.ts",
+      "import": "./dist/components/selection-popover.js"
+    },
+    "./radial-menu": {
+      "types": "./dist/components/radial-menu.d.ts",
+      "import": "./dist/components/radial-menu.js"
+    },
+    "./select": {
+      "types": "./dist/components/select.d.ts",
+      "import": "./dist/components/select.js"
+    },
+    "./input": {
+      "types": "./dist/components/input.d.ts",
+      "import": "./dist/components/input.js"
+    },
+    "./search-box": {
+      "types": "./dist/components/search-box.d.ts",
+      "import": "./dist/components/search-box.js"
+    },
+    "./textarea": {
+      "types": "./dist/components/textarea.d.ts",
+      "import": "./dist/components/textarea.js"
+    },
+    "./field": {
+      "types": "./dist/components/field.d.ts",
+      "import": "./dist/components/field.js"
+    },
+    "./switch": {
+      "types": "./dist/components/switch.d.ts",
+      "import": "./dist/components/switch.js"
+    },
+    "./popover": {
+      "types": "./dist/components/popover.d.ts",
+      "import": "./dist/components/popover.js"
+    },
+    "./phone-input": {
+      "types": "./dist/components/phone-input.d.ts",
+      "import": "./dist/components/phone-input.js"
+    },
+    "./password-checklist": {
+      "types": "./dist/components/password-checklist.d.ts",
+      "import": "./dist/components/password-checklist.js"
+    },
+    "./tooltip": {
+      "types": "./dist/components/tooltip.d.ts",
+      "import": "./dist/components/tooltip.js"
+    },
+    "./toast": {
+      "types": "./dist/components/toast.d.ts",
+      "import": "./dist/components/toast.js"
+    },
+    "./tour": {
+      "types": "./dist/components/tour.d.ts",
+      "import": "./dist/components/tour.js"
+    },
+    "./dynamic-word-slot": {
+      "types": "./dist/components/dynamic-word-slot.d.ts",
+      "import": "./dist/components/dynamic-word-slot.js"
+    },
+    "./elastic-cursor": {
+      "types": "./dist/components/elastic-cursor.d.ts",
+      "import": "./dist/components/elastic-cursor.js"
+    },
+    "./overlay-scrollbar": {
+      "types": "./dist/components/overlay-scrollbar.d.ts",
+      "import": "./dist/components/overlay-scrollbar.js"
+    },
+    "./directory-nav": {
+      "types": "./dist/components/directory-nav.d.ts",
+      "import": "./dist/components/directory-nav.js"
+    },
+    "./table-of-contents": {
+      "types": "./dist/components/table-of-contents.d.ts",
+      "import": "./dist/components/table-of-contents.js"
+    },
+    "./showcase-card": {
+      "types": "./dist/components/showcase-card.d.ts",
+      "import": "./dist/components/showcase-card.js"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "registry:build": "node scripts/build-registry.mjs",
+    "build": "node scripts/build-dist.mjs && pnpm registry:build"
+  },
+  "peerDependencies": {
+    "react": ">=19",
+    "react-dom": ">=19"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.6.0",
+    "@lumetry/motion-core": "workspace:*",
+    "@lumetry/tokens": "workspace:*",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.0.0",
+    "motion": "^12.23.24",
+    "tailwind-merge": "^3.6.0"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.13",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "jsdom": "^31.0.1",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "typescript": "^5.8.0",
+    "vitest": "^5.1.2"
+  }
+}

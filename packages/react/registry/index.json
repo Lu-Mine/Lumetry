@@ -1,0 +1,1146 @@
+{
+  "$schema": "https://lumetry.dev/schema/registry-v1.json",
+  "name": "@lumetry/react",
+  "version": "0.1.0",
+  "items": [
+    {
+      "name": "utils",
+      "title": "Class Name Utility",
+      "batch": "utility",
+      "category": "utility",
+      "description": "Tailwind class merging utility with Lumetry radius and shadow group awareness.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "internalDependencies": [],
+      "tokens": [
+        "--lm-shadow-"
+      ],
+      "cssHelpers": [],
+      "provenance": "Lumetry",
+      "license": "MIT",
+      "targetPath": "src/lib/utils.ts",
+      "registryFile": "registry/items/utils.json"
+    },
+    {
+      "name": "motion-preference",
+      "title": "Motion Preference Hook",
+      "batch": "utility",
+      "category": "utility",
+      "description": "Standalone reduced-motion preference store honoring html[data-motion], MotionConfig, and OS preference.",
+      "dependencies": [
+        "motion"
+      ],
+      "internalDependencies": [],
+      "tokens": [],
+      "cssHelpers": [],
+      "provenance": "Lumetry",
+      "license": "MIT",
+      "targetPath": "src/lib/motion-preference.ts",
+      "registryFile": "registry/items/motion-preference.json"
+    },
+    {
+      "name": "button",
+      "title": "Button",
+      "batch": "A",
+      "category": "basics",
+      "description": "Button primitive with semantic variants and sizes.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "internalDependencies": [
+        "utils"
+      ],
+      "tokens": [
+        "--lm-accent",
+        "--lm-accent-hover",
+        "--lm-accent-ink",
+        "--lm-bg",
+        "--lm-bg-subtle",
+        "--lm-danger",
+        "--lm-danger-soft",
+        "--lm-dur-1",
+        "--lm-ease-snappy",
+        "--lm-ink",
+        "--lm-ink-secondary",
+        "--lm-line",
+        "--lm-line-strong",
+        "--lm-radius-md",
+        "--lm-radius-sm",
+        "--lm-radius-xs",
+        "--lm-ring",
+        "--lm-shadow-sm",
+        "--lm-surface",
+        "--lm-surface-hover"
+      ],
+      "cssHelpers": [],
+      "provenance": "Polumix",
+      "license": "MIT",
+      "targetPath": "src/components/ui/button.tsx",
+      "registryFile": "registry/items/button.json"
+    },
+    {
+      "name": "badge",
+      "title": "Badge",
+      "batch": "A",
+      "category": "basics",
+      "description": "Compact status and category pill supporting custom render elements.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "internalDependencies": [
+        "utils"
+      ],
+      "tokens": [
+        "--lm-accent",
+        "--lm-accent-ink",
+        "--lm-accent-soft",
+        "--lm-bg",
+        "--lm-bg-subtle",
+        "--lm-danger",
+        "--lm-danger-soft",
+        "--lm-dur-1",
+        "--lm-ease-snappy",
+        "--lm-ink",
+        "--lm-ink-secondary",
+        "--lm-line",
+        "--lm-line-strong",
+        "--lm-radius-pill",
+        "--lm-ring",
+        "--lm-success",
+        "--lm-success-soft",
+        "--lm-surface",
+        "--lm-warning",
+        "--lm-warning-soft"
+      ],
+      "cssHelpers": [],
+      "provenance": "Polumix",
+      "license": "MIT",
+      "targetPath": "src/components/ui/badge.tsx",
+      "registryFile": "registry/items/badge.json"
+    },
+    {
+      "name": "card",
+      "title": "Card",
+      "batch": "A",
+      "category": "basics",
+      "description": "Surface container with Header, Title, Description, Content, and Footer slots.",
+      "dependencies": [],
+      "internalDependencies": [
+        "utils"
+      ],
+      "tokens": [
+        "--lm-bg",
+        "--lm-bg-subtle",
+        "--lm-ink",
+        "--lm-ink-secondary",
+        "--lm-leading-body",
+        "--lm-line",
+        "--lm-radius-lg",
+        "--lm-shadow-sm",
+        "--lm-surface",
+        "--lm-track-tight"
+      ],
+      "cssHelpers": [],
+      "provenance": "Polumix",
+      "license": "MIT",
+      "targetPath": "src/components/ui/card.tsx",
+      "registryFile": "registry/items/card.json"
+    },
+    {
+      "name": "tabs",
+      "title": "Tabs",
+      "batch": "A",
+      "category": "basics",
+      "description": "Accessible tabs with sliding active indicator and directional panel transitions.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "internalDependencies": [
+        "utils"
+      ],
+      "tokens": [
+        "--lm-accent",
+        "--lm-bg",
+        "--lm-bg-subtle",
+        "--lm-dur-1",
+        "--lm-dur-2",
+        "--lm-ease-out",
+        "--lm-ease-snappy",
+        "--lm-ink",
+        "--lm-ink-secondary",
+        "--lm-line",
+        "--lm-muted",
+        "--lm-radius-md",
+        "--lm-radius-pill",
+        "--lm-radius-sm",
+        "--lm-ring",
+        "--lm-shadow-sm",
+        "--lm-surface"
+      ],
+      "cssHelpers": [],
+      "provenance": "Polumix",
+      "license": "MIT",
+      "targetPath": "src/components/ui/tabs.tsx",
+      "registryFile": "registry/items/tabs.json"
+    },
+    {
+      "name": "collapsible-card",
+      "title": "CollapsibleCard",
+      "batch": "A",
+      "category": "basics",
+      "description": "Expandable card with symmetric pure-CSS height transition.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "internalDependencies": [
+        "utils"
+      ],
+      "tokens": [
+        "--lm-dur-1",
+        "--lm-dur-2",
+        "--lm-ease-in-out",
+        "--lm-ease-snappy",
+        "--lm-ink",
+        "--lm-ink-secondary",
+        "--lm-leading-body",
+        "--lm-line",
+        "--lm-muted",
+        "--lm-radius-lg",
+        "--lm-ring",
+        "--lm-shadow-sm",
+        "--lm-surface",
+        "--lm-surface-hover",
+        "--lm-track-tight"
+      ],
+      "cssHelpers": [],
+      "provenance": "Polumix (rewritten)",
+      "license": "MIT",
+      "targetPath": "src/components/ui/collapsible-card.tsx",
+      "registryFile": "registry/items/collapsible-card.json"
+    },
+    {
+      "name": "motion-provider",
+      "title": "MotionProvider",
+      "batch": "A",
+      "category": "motion",
+      "description": "Synchronizes html[data-motion] preference with MotionConfig reducedMotion.",
+      "dependencies": [
+        "motion"
+      ],
+      "internalDependencies": [
+        "motion-preference"
+      ],
+      "tokens": [],
+      "cssHelpers": [],
+      "provenance": "xLumi / Synconym",
+      "license": "MIT",
+      "targetPath": "src/components/ui/motion-provider.tsx",
+      "registryFile": "registry/items/motion-provider.json"
+    },
+    {
+      "name": "theme-toggle",
+      "title": "ThemeToggle",
+      "batch": "A",
+      "category": "basics",
+      "description": "Light/dark theme toggle supporting controlled callbacks or DOM class/data-theme state.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "internalDependencies": [
+        "utils",
+        "button",
+        "motion-preference"
+      ],
+      "tokens": [
+        "--lm-dur-2",
+        "--lm-ease-in-out"
+      ],
+      "cssHelpers": [],
+      "provenance": "Polumix / Lumetry",
+      "license": "MIT",
+      "targetPath": "src/components/ui/theme-toggle.tsx",
+      "registryFile": "registry/items/theme-toggle.json"
+    },
+    {
+      "name": "sliding-number",
+      "title": "SlidingNumber",
+      "batch": "A",
+      "category": "motion",
+      "description": "Font-size-agnostic tabular rolling number display with directional spring transitions.",
+      "dependencies": [
+        "motion"
+      ],
+      "internalDependencies": [
+        "utils",
+        "motion-preference"
+      ],
+      "tokens": [],
+      "cssHelpers": [
+        "lm-tabular"
+      ],
+      "provenance": "xLumi (rewritten)",
+      "license": "MIT",
+      "targetPath": "src/components/ui/sliding-number.tsx",
+      "registryFile": "registry/items/sliding-number.json"
+    },
+    {
+      "name": "dialog",
+      "title": "Dialog",
+      "batch": "A",
+      "category": "overlays",
+      "description": "Responsive dialog & mobile bottom sheet with smooth height transitions and multi-step ConfirmDialog (2x/3x confirm).",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "internalDependencies": [
+        "utils",
+        "button",
+        "motion-preference"
+      ],
+      "tokens": [
+        "--lm-accent",
+        "--lm-accent-soft",
+        "--lm-bg",
+        "--lm-bg-subtle",
+        "--lm-danger",
+        "--lm-danger-soft",
+        "--lm-dur-1",
+        "--lm-dur-2",
+        "--lm-dur-3",
+        "--lm-ease-out",
+        "--lm-ease-snappy",
+        "--lm-ink",
+        "--lm-ink-secondary",
+        "--lm-leading-body",
+        "--lm-line",
+        "--lm-line-strong",
+        "--lm-muted",
+        "--lm-popover",
+        "--lm-radius-lg",
+        "--lm-radius-md",
+        "--lm-radius-pill",
+        "--lm-radius-sm",
+        "--lm-radius-xs",
+        "--lm-ring",
+        "--lm-scrim",
+        "--lm-shadow-lg",
+        "--lm-surface",
+        "--lm-surface-hover",
+        "--lm-track-tight",
+        "--lm-warning",
+        "--lm-warning-soft",
+        "--lm-z-modal"
+      ],
+      "cssHelpers": [
+        "lm-tabular"
+      ],
+      "provenance": "xLumi (rewritten)",
+      "license": "MIT",
+      "targetPath": "src/components/ui/dialog.tsx",
+      "registryFile": "registry/items/dialog.json"
+    },
+    {
+      "name": "otp-input",
+      "title": "OtpInput",
+      "batch": "B",
+      "category": "forms",
+      "description": "Variable-length verification and invite-code input with paste, uppercase, and validation status.",
+      "dependencies": [],
+      "internalDependencies": [
+        "utils"
+      ],
+      "tokens": [
+        "--lm-accent",
+        "--lm-bg",
+        "--lm-bg-subtle",
+        "--lm-danger",
+        "--lm-dur-1",
+        "--lm-ease-snappy",
+        "--lm-ink",
+        "--lm-ink-secondary",
+        "--lm-line",
+        "--lm-line-strong",
+        "--lm-radius-md",
+        "--lm-ring",
+        "--lm-shadow-sm",
+        "--lm-success",
+        "--lm-surface"
+      ],
+      "cssHelpers": [
+        "lm-tabular"
+      ],
+      "provenance": "Polumix (rewritten)",
+      "license": "MIT",
+      "targetPath": "src/components/ui/otp-input.tsx",
+      "registryFile": "registry/items/otp-input.json"
+    },
+    {
+      "name": "floating-dock",
+      "title": "FloatingDock",
+      "batch": "B",
+      "category": "motion",
+      "description": "Spring-magnified icon dock with cached layout coordinates and reduced-motion support.",
+      "dependencies": [
+        "motion"
+      ],
+      "internalDependencies": [
+        "utils",
+        "motion-preference"
+      ],
+      "tokens": [
+        "--lm-accent",
+        "--lm-accent-soft",
+        "--lm-bg",
+        "--lm-bg-subtle",
+        "--lm-dur-1",
+        "--lm-ease-snappy",
+        "--lm-ink",
+        "--lm-ink-secondary",
+        "--lm-line",
+        "--lm-line-strong",
+        "--lm-popover",
+        "--lm-radius-lg",
+        "--lm-radius-sm",
+        "--lm-radius-xl",
+        "--lm-ring",
+        "--lm-shadow-md",
+        "--lm-shadow-sm",
+        "--lm-surface",
+        "--lm-surface-hover",
+        "--lm-z-popover"
+      ],
+      "cssHelpers": [],
+      "provenance": "xLumi (Copyright (c) 2026 Naresh Khatri)",
+      "license": "MIT",
+      "targetPath": "src/components/ui/floating-dock.tsx",
+      "registryFile": "registry/items/floating-dock.json"
+    },
+    {
+      "name": "selection-popover",
+      "title": "SelectionPopover",
+      "batch": "B",
+      "category": "overlays",
+      "description": "Viewport-clamped action popover triggered by text selection.",
+      "dependencies": [
+        "motion"
+      ],
+      "internalDependencies": [
+        "utils",
+        "motion-preference"
+      ],
+      "tokens": [
+        "--lm-ink",
+        "--lm-line",
+        "--lm-line-strong",
+        "--lm-popover",
+        "--lm-radius-lg",
+        "--lm-shadow-md",
+        "--lm-z-popover"
+      ],
+      "cssHelpers": [],
+      "provenance": "Polumix (generalized)",
+      "license": "MIT",
+      "targetPath": "src/components/ui/selection-popover.tsx",
+      "registryFile": "registry/items/selection-popover.json"
+    },
+    {
+      "name": "radial-menu",
+      "title": "RadialMenu",
+      "batch": "B",
+      "category": "motion",
+      "description": "Polar-coordinate radial menu with right-click-drag gesture area.",
+      "dependencies": [
+        "motion"
+      ],
+      "internalDependencies": [
+        "utils",
+        "motion-preference"
+      ],
+      "tokens": [
+        "--lm-accent",
+        "--lm-accent-ink",
+        "--lm-accent-soft",
+        "--lm-dur-1",
+        "--lm-dur-instant",
+        "--lm-ease-out",
+        "--lm-ease-snappy",
+        "--lm-ink",
+        "--lm-ink-secondary",
+        "--lm-line",
+        "--lm-line-strong",
+        "--lm-popover",
+        "--lm-radius-xs",
+        "--lm-ring",
+        "--lm-shadow-md",
+        "--lm-shadow-sm",
+        "--lm-surface",
+        "--lm-surface-hover",
+        "--lm-z-popover"
+      ],
+      "cssHelpers": [
+        "lm-tabular"
+      ],
+      "provenance": "xLumi (Copyright (c) 2026 Naresh Khatri)",
+      "license": "MIT",
+      "targetPath": "src/components/ui/radial-menu.tsx",
+      "registryFile": "registry/items/radial-menu.json"
+    },
+    {
+      "name": "select",
+      "title": "Select",
+      "batch": "C",
+      "category": "forms",
+      "description": "Accessible dropdown select with portal positioning and keyboard navigation.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "internalDependencies": [
+        "utils"
+      ],
+      "tokens": [
+        "--lm-accent",
+        "--lm-accent-soft",
+        "--lm-bg",
+        "--lm-bg-subtle",
+        "--lm-danger",
+        "--lm-dur-1",
+        "--lm-dur-instant",
+        "--lm-ease-out",
+        "--lm-ease-snappy",
+        "--lm-ink",
+        "--lm-line",
+        "--lm-line-strong",
+        "--lm-muted",
+        "--lm-popover",
+        "--lm-radius-lg",
+        "--lm-radius-md",
+        "--lm-radius-sm",
+        "--lm-ring",
+        "--lm-shadow-md",
+        "--lm-shadow-sm",
+        "--lm-surface",
+        "--lm-surface-hover",
+        "--lm-z-popover"
+      ],
+      "cssHelpers": [],
+      "provenance": "Polumix (rewritten)",
+      "license": "MIT",
+      "targetPath": "src/components/ui/select.tsx",
+      "registryFile": "registry/items/select.json"
+    },
+    {
+      "name": "input",
+      "title": "Input",
+      "batch": "C",
+      "category": "forms",
+      "description": "Field-compatible text input with optional pointer-tracking radial spotlight.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "internalDependencies": [
+        "utils",
+        "motion-preference"
+      ],
+      "tokens": [
+        "--lm-accent",
+        "--lm-bg",
+        "--lm-bg-subtle",
+        "--lm-danger",
+        "--lm-dur-1",
+        "--lm-dur-2",
+        "--lm-ease-out",
+        "--lm-ease-snappy",
+        "--lm-ink",
+        "--lm-line",
+        "--lm-line-strong",
+        "--lm-muted",
+        "--lm-radius-md",
+        "--lm-radius-sm",
+        "--lm-ring",
+        "--lm-shadow-sm",
+        "--lm-surface"
+      ],
+      "cssHelpers": [],
+      "provenance": "Polumix + xLumi (Copyright (c) 2026 Naresh Khatri)",
+      "license": "MIT",
+      "targetPath": "src/components/ui/input.tsx",
+      "registryFile": "registry/items/input.json"
+    },
+    {
+      "name": "search-box",
+      "title": "SearchBox",
+      "batch": "C",
+      "category": "forms",
+      "description": "Search input with anchored floating results dropdown, keyboard navigation, count badge, and empty-state suggestions.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "internalDependencies": [
+        "utils",
+        "input",
+        "button",
+        "badge"
+      ],
+      "tokens": [
+        "--lm-accent",
+        "--lm-accent-soft",
+        "--lm-bg",
+        "--lm-bg-subtle",
+        "--lm-dur-instant",
+        "--lm-ease-out",
+        "--lm-ink",
+        "--lm-ink-secondary",
+        "--lm-line",
+        "--lm-muted",
+        "--lm-popover",
+        "--lm-radius-lg",
+        "--lm-radius-md",
+        "--lm-radius-xs",
+        "--lm-shadow-lg",
+        "--lm-surface",
+        "--lm-surface-hover",
+        "--lm-z-popover"
+      ],
+      "cssHelpers": [
+        "lm-tabular"
+      ],
+      "provenance": "Lumetry",
+      "license": "MIT",
+      "targetPath": "src/components/ui/search-box.tsx",
+      "registryFile": "registry/items/search-box.json"
+    },
+    {
+      "name": "textarea",
+      "title": "Textarea",
+      "batch": "C",
+      "category": "forms",
+      "description": "Field-compatible multi-line textarea with optional pointer-tracking radial spotlight.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "internalDependencies": [
+        "utils",
+        "motion-preference"
+      ],
+      "tokens": [
+        "--lm-accent",
+        "--lm-bg",
+        "--lm-bg-subtle",
+        "--lm-danger",
+        "--lm-dur-1",
+        "--lm-dur-2",
+        "--lm-ease-out",
+        "--lm-ease-snappy",
+        "--lm-ink",
+        "--lm-leading-body",
+        "--lm-line",
+        "--lm-line-strong",
+        "--lm-muted",
+        "--lm-radius-md",
+        "--lm-ring",
+        "--lm-shadow-sm",
+        "--lm-surface"
+      ],
+      "cssHelpers": [],
+      "provenance": "xLumi (Copyright (c) 2026 Naresh Khatri)",
+      "license": "MIT",
+      "targetPath": "src/components/ui/textarea.tsx",
+      "registryFile": "registry/items/textarea.json"
+    },
+    {
+      "name": "field",
+      "title": "Field",
+      "batch": "C",
+      "category": "forms",
+      "description": "Form field container, label, description, InlineMessage, and useDeferredValidation hook.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "internalDependencies": [
+        "utils"
+      ],
+      "tokens": [
+        "--lm-accent",
+        "--lm-bg",
+        "--lm-bg-subtle",
+        "--lm-danger",
+        "--lm-dur-1",
+        "--lm-dur-2",
+        "--lm-ease-in-out",
+        "--lm-ease-snappy",
+        "--lm-ink",
+        "--lm-leading-body",
+        "--lm-line",
+        "--lm-line-strong",
+        "--lm-muted",
+        "--lm-radius-md",
+        "--lm-radius-pill",
+        "--lm-ring",
+        "--lm-shadow-sm",
+        "--lm-success",
+        "--lm-surface",
+        "--lm-warning"
+      ],
+      "cssHelpers": [],
+      "provenance": "xLumi-ID + Lumetry",
+      "license": "MIT",
+      "targetPath": "src/components/ui/field.tsx",
+      "registryFile": "registry/items/field.json"
+    },
+    {
+      "name": "switch",
+      "title": "Switch",
+      "batch": "C",
+      "category": "forms",
+      "description": "Accessible binary toggle switch in default and small sizes.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "internalDependencies": [
+        "utils"
+      ],
+      "tokens": [
+        "--lm-accent",
+        "--lm-accent-ink",
+        "--lm-danger",
+        "--lm-dur-1",
+        "--lm-ease-in-out",
+        "--lm-ease-snappy",
+        "--lm-line",
+        "--lm-line-strong",
+        "--lm-radius-pill",
+        "--lm-ring",
+        "--lm-shadow-sm",
+        "--lm-surface"
+      ],
+      "cssHelpers": [],
+      "provenance": "Polumix / Synconym",
+      "license": "MIT",
+      "targetPath": "src/components/ui/switch.tsx",
+      "registryFile": "registry/items/switch.json"
+    },
+    {
+      "name": "popover",
+      "title": "Popover",
+      "batch": "C",
+      "category": "overlays",
+      "description": "Floating portal popover with directional enter and exit transitions.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "internalDependencies": [
+        "utils"
+      ],
+      "tokens": [
+        "--lm-dur-1",
+        "--lm-ease-out",
+        "--lm-ink",
+        "--lm-ink-secondary",
+        "--lm-leading-body",
+        "--lm-line",
+        "--lm-popover",
+        "--lm-radius-lg",
+        "--lm-shadow-md",
+        "--lm-z-popover"
+      ],
+      "cssHelpers": [],
+      "provenance": "Polumix / Orrery (rewritten)",
+      "license": "MIT",
+      "targetPath": "src/components/ui/popover.tsx",
+      "registryFile": "registry/items/popover.json"
+    },
+    {
+      "name": "phone-input",
+      "title": "PhoneInput",
+      "batch": "C",
+      "category": "forms",
+      "description": "International phone input with country picker, dial-code matching, ghost mask, and validation.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "internalDependencies": [
+        "utils",
+        "motion-preference"
+      ],
+      "tokens": [
+        "--lm-accent",
+        "--lm-accent-soft",
+        "--lm-bg",
+        "--lm-bg-subtle",
+        "--lm-danger",
+        "--lm-dur-1",
+        "--lm-dur-instant",
+        "--lm-ease-out",
+        "--lm-ease-snappy",
+        "--lm-ink",
+        "--lm-ink-secondary",
+        "--lm-line",
+        "--lm-line-strong",
+        "--lm-muted",
+        "--lm-popover",
+        "--lm-radius-lg",
+        "--lm-radius-md",
+        "--lm-radius-sm",
+        "--lm-ring",
+        "--lm-shadow-md",
+        "--lm-shadow-sm",
+        "--lm-surface",
+        "--lm-surface-hover",
+        "--lm-z-popover"
+      ],
+      "cssHelpers": [
+        "lm-tabular"
+      ],
+      "provenance": "xLumi-ID (generalized)",
+      "license": "MIT",
+      "targetPath": "src/components/ui/phone-input.tsx",
+      "registryFile": "registry/items/phone-input.json"
+    },
+    {
+      "name": "password-checklist",
+      "title": "PasswordChecklist",
+      "batch": "C",
+      "category": "forms",
+      "description": "Live password rule checklist supporting custom rules and accessible status readouts.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "internalDependencies": [
+        "utils"
+      ],
+      "tokens": [
+        "--lm-danger",
+        "--lm-dur-1",
+        "--lm-ease-snappy",
+        "--lm-leading-body",
+        "--lm-muted",
+        "--lm-radius-pill",
+        "--lm-success"
+      ],
+      "cssHelpers": [],
+      "provenance": "xLumi-ID (generalized)",
+      "license": "MIT",
+      "targetPath": "src/components/ui/password-checklist.tsx",
+      "registryFile": "registry/items/password-checklist.json"
+    },
+    {
+      "name": "tooltip",
+      "title": "Tooltip",
+      "batch": "C",
+      "category": "overlays",
+      "description": "Accessible portal tooltip with directional motion and instant sibling handoff.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "internalDependencies": [
+        "utils"
+      ],
+      "tokens": [
+        "--lm-dur-instant",
+        "--lm-ease-out",
+        "--lm-ink",
+        "--lm-line",
+        "--lm-line-strong",
+        "--lm-popover",
+        "--lm-radius-sm",
+        "--lm-shadow-md",
+        "--lm-z-popover"
+      ],
+      "cssHelpers": [],
+      "provenance": "Polumix / Orrery (rewritten)",
+      "license": "MIT",
+      "targetPath": "src/components/ui/tooltip.tsx",
+      "registryFile": "registry/items/tooltip.json"
+    },
+    {
+      "name": "toast",
+      "title": "Toast",
+      "batch": "C",
+      "category": "overlays",
+      "description": "Imperative toast notifications with 6 positions, directional corner slide & vertical squeeze, undo action, card-deck stack folding, dedup, and hover pause.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "internalDependencies": [
+        "utils",
+        "motion-preference"
+      ],
+      "tokens": [
+        "--lm-accent",
+        "--lm-bg",
+        "--lm-bg-subtle",
+        "--lm-danger",
+        "--lm-dur-1",
+        "--lm-dur-2",
+        "--lm-ease-out",
+        "--lm-ease-snappy",
+        "--lm-ink",
+        "--lm-ink-secondary",
+        "--lm-leading-body",
+        "--lm-line",
+        "--lm-line-strong",
+        "--lm-muted",
+        "--lm-popover",
+        "--lm-radius-lg",
+        "--lm-radius-pill",
+        "--lm-radius-sm",
+        "--lm-radius-xs",
+        "--lm-ring",
+        "--lm-shadow-lg",
+        "--lm-shadow-md",
+        "--lm-success",
+        "--lm-surface",
+        "--lm-surface-hover",
+        "--lm-toast-top-offset",
+        "--lm-warning",
+        "--lm-z-popover",
+        "--lm-z-toast"
+      ],
+      "cssHelpers": [
+        "lm-tabular"
+      ],
+      "provenance": "xLumi-ID (rewritten)",
+      "license": "MIT",
+      "targetPath": "src/components/ui/toast.tsx",
+      "registryFile": "registry/items/toast.json"
+    },
+    {
+      "name": "tour",
+      "title": "Tour",
+      "batch": "C",
+      "category": "overlays",
+      "description": "Spotlight guided tour walkthrough with SVG cutout mask, auto-flipping guide card, keyboard navigation, and scoped container support.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "internalDependencies": [
+        "utils",
+        "button",
+        "motion-preference"
+      ],
+      "tokens": [
+        "--lm-accent",
+        "--lm-dur-1",
+        "--lm-ease-out",
+        "--lm-ease-snappy",
+        "--lm-ink",
+        "--lm-ink-secondary",
+        "--lm-leading-body",
+        "--lm-line",
+        "--lm-line-strong",
+        "--lm-muted",
+        "--lm-popover",
+        "--lm-radius-lg",
+        "--lm-radius-pill",
+        "--lm-radius-sm",
+        "--lm-ring",
+        "--lm-scrim",
+        "--lm-shadow-lg",
+        "--lm-surface",
+        "--lm-surface-hover",
+        "--lm-track-tight",
+        "--lm-z-modal",
+        "--lm-z-popover"
+      ],
+      "cssHelpers": [
+        "lm-tabular"
+      ],
+      "provenance": "Lumetry",
+      "license": "MIT",
+      "targetPath": "src/components/ui/tour.tsx",
+      "registryFile": "registry/items/tour.json"
+    },
+    {
+      "name": "dynamic-word-slot",
+      "title": "DynamicWordSlot",
+      "batch": "C",
+      "category": "motion",
+      "description": "Measured-width inline word switcher with smooth width and cross-fade transitions.",
+      "dependencies": [
+        "motion"
+      ],
+      "internalDependencies": [
+        "utils",
+        "motion-preference"
+      ],
+      "tokens": [
+        "--lm-ease-out"
+      ],
+      "cssHelpers": [],
+      "provenance": "xLumi-ID (rewritten)",
+      "license": "MIT",
+      "targetPath": "src/components/ui/dynamic-word-slot.tsx",
+      "registryFile": "registry/items/dynamic-word-slot.json"
+    },
+    {
+      "name": "elastic-cursor",
+      "title": "ElasticCursor",
+      "batch": "C",
+      "category": "motion",
+      "description": "Elastic physics cursor with optical backdrop inversion, magnetic wrapping, and scoped container support.",
+      "dependencies": [
+        "motion"
+      ],
+      "internalDependencies": [
+        "utils",
+        "motion-preference"
+      ],
+      "tokens": [
+        "--lm-accent",
+        "--lm-ink",
+        "--lm-radius-pill",
+        "--lm-z-toast"
+      ],
+      "cssHelpers": [],
+      "provenance": "xLumi (Copyright (c) 2026 Naresh Khatri)",
+      "license": "MIT",
+      "targetPath": "src/components/ui/elastic-cursor.tsx",
+      "registryFile": "registry/items/elastic-cursor.json"
+    },
+    {
+      "name": "overlay-scrollbar",
+      "title": "OverlayScrollbar",
+      "batch": "C",
+      "category": "motion",
+      "description": "Floating zero-width viewport or container scrollbar with idle auto-hide and pointer drag.",
+      "dependencies": [],
+      "internalDependencies": [
+        "utils",
+        "motion-preference"
+      ],
+      "tokens": [
+        "--lm-bg",
+        "--lm-dur-2",
+        "--lm-ease-out",
+        "--lm-ink",
+        "--lm-radius-pill",
+        "--lm-z-header",
+        "--lm-z-sticky"
+      ],
+      "cssHelpers": [
+        "lm-overlay-scroll"
+      ],
+      "provenance": "Lumetry",
+      "license": "MIT",
+      "targetPath": "src/components/ui/overlay-scrollbar.tsx",
+      "registryFile": "registry/items/overlay-scrollbar.json"
+    },
+    {
+      "name": "directory-nav",
+      "title": "DirectoryNav",
+      "batch": "C",
+      "category": "basics",
+      "description": "Hierarchical directory tree with category icons, indented guide rails, collapsible groups, and scroll-spy.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "internalDependencies": [
+        "utils",
+        "motion-preference"
+      ],
+      "tokens": [
+        "--lm-accent",
+        "--lm-accent-soft",
+        "--lm-dur-2",
+        "--lm-dur-instant",
+        "--lm-ease-out",
+        "--lm-ink",
+        "--lm-ink-secondary",
+        "--lm-line",
+        "--lm-line-strong",
+        "--lm-muted",
+        "--lm-radius-sm",
+        "--lm-radius-xs",
+        "--lm-ring",
+        "--lm-surface",
+        "--lm-surface-hover",
+        "--lm-track-tight"
+      ],
+      "cssHelpers": [
+        "lm-tabular"
+      ],
+      "provenance": "Polumix / Lumetry",
+      "license": "MIT",
+      "targetPath": "src/components/ui/directory-nav.tsx",
+      "registryFile": "registry/items/directory-nav.json"
+    },
+    {
+      "name": "table-of-contents",
+      "title": "TableOfContents",
+      "batch": "C",
+      "category": "basics",
+      "description": "Floating collapsible article table of contents with automatic DOM heading extraction and scroll-spy.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "internalDependencies": [
+        "utils",
+        "directory-nav"
+      ],
+      "tokens": [
+        "--lm-accent",
+        "--lm-dur-2",
+        "--lm-dur-instant",
+        "--lm-ease-out",
+        "--lm-ink",
+        "--lm-ink-secondary",
+        "--lm-line",
+        "--lm-muted",
+        "--lm-radius-lg",
+        "--lm-radius-xs",
+        "--lm-ring",
+        "--lm-shadow-sm",
+        "--lm-surface"
+      ],
+      "cssHelpers": [],
+      "provenance": "Polumix (refactored)",
+      "license": "MIT",
+      "targetPath": "src/components/ui/table-of-contents.tsx",
+      "registryFile": "registry/items/table-of-contents.json"
+    },
+    {
+      "name": "showcase-card",
+      "title": "ShowcaseCard",
+      "batch": "C",
+      "category": "basics",
+      "description": "Modular section control card providing a header primary action bar, secondary state controls strip, and content stage.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "internalDependencies": [
+        "utils",
+        "card",
+        "button"
+      ],
+      "tokens": [
+        "--lm-bg",
+        "--lm-bg-subtle",
+        "--lm-ink",
+        "--lm-ink-secondary",
+        "--lm-leading-body",
+        "--lm-line",
+        "--lm-muted",
+        "--lm-success",
+        "--lm-surface",
+        "--lm-track-tight"
+      ],
+      "cssHelpers": [],
+      "provenance": "Lumetry",
+      "license": "MIT",
+      "targetPath": "src/components/ui/showcase-card.tsx",
+      "registryFile": "registry/items/showcase-card.json"
+    }
+  ]
+}

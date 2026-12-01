@@ -1,0 +1,47 @@
+{
+  "name": "button",
+  "title": "Button",
+  "batch": "A",
+  "category": "basics",
+  "description": "Button primitive with semantic variants and sizes.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "internalDependencies": [
+    "utils"
+  ],
+  "tokens": [
+    "--lm-accent",
+    "--lm-accent-hover",
+    "--lm-accent-ink",
+    "--lm-bg",
+    "--lm-bg-subtle",
+    "--lm-danger",
+    "--lm-danger-soft",
+    "--lm-dur-1",
+    "--lm-ease-snappy",
+    "--lm-ink",
+    "--lm-ink-secondary",
+    "--lm-line",
+    "--lm-line-strong",
+    "--lm-radius-md",
+    "--lm-radius-sm",
+    "--lm-radius-xs",
+    "--lm-ring",
+    "--lm-shadow-sm",
+    "--lm-surface",
+    "--lm-surface-hover"
+  ],
+  "cssHelpers": [],
+  "provenance": "Polumix",
+  "license": "MIT",
+  "targetPath": "src/components/ui/button.tsx",
+  "registryFile": "registry/items/button.json",
+  "files": [
+    {
+      "path": "src/components/ui/button.tsx",
+      "content": "\"use client\";\n\nimport { Button as ButtonPrimitive } from \"@base-ui/react/button\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"@/lib/utils\";\n\nconst buttonVariants = cva(\n  \"group/button inline-flex shrink-0 cursor-pointer items-center justify-center rounded-md border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[color,background-color,border-color,box-shadow,opacity,translate] duration-[var(--lm-dur-1)] ease-[var(--lm-ease-snappy)] outline-none select-none focus-visible:border-accent focus-visible:ring-3 focus-visible:ring-ring active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4\",\n  {\n    variants: {\n      variant: {\n        default:\n          \"bg-accent text-accent-ink hover:bg-accent-hover shadow-[var(--lm-shadow-sm)]\",\n        outline:\n          \"border-line-strong bg-surface text-ink hover:bg-surface-hover aria-expanded:bg-surface-hover\",\n        secondary:\n          \"bg-bg-subtle text-ink hover:bg-surface-hover aria-expanded:bg-surface-hover\",\n        ghost:\n          \"text-ink-secondary hover:bg-bg-subtle hover:text-ink aria-expanded:bg-bg-subtle\",\n        destructive:\n          \"bg-danger-soft text-danger hover:opacity-90 focus-visible:ring-danger/30\",\n        link: \"text-accent underline-offset-4 hover:underline\",\n      },\n      size: {\n        default: \"h-9 gap-1.5 px-3.5\",\n        xs: \"h-6 gap-1 rounded-xs px-2 text-xs [&_svg:not([class*='size-'])]:size-3\",\n        sm: \"h-8 gap-1.5 rounded-sm px-3 text-xs [&_svg:not([class*='size-'])]:size-3.5\",\n        lg: \"h-10 gap-2 px-4 text-sm\",\n        icon: \"size-9\",\n        \"icon-sm\": \"size-8 rounded-sm\",\n      },\n    },\n    defaultVariants: {\n      variant: \"default\",\n      size: \"default\",\n    },\n  },\n);\n\ntype ButtonProps = ButtonPrimitive.Props & VariantProps<typeof buttonVariants>;\n\nfunction Button({\n  className,\n  variant = \"default\",\n  size = \"default\",\n  ...props\n}: ButtonProps) {\n  return (\n    <ButtonPrimitive\n      data-slot=\"button\"\n      className={cn(buttonVariants({ variant, size, className }))}\n      {...props}\n    />\n  );\n}\n\nexport { Button, buttonVariants, type ButtonProps };\n"
+    }
+  ]
+}

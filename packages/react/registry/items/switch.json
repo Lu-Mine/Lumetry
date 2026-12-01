@@ -1,0 +1,38 @@
+{
+  "name": "switch",
+  "title": "Switch",
+  "batch": "C",
+  "category": "forms",
+  "description": "Accessible binary toggle switch in default and small sizes.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "internalDependencies": [
+    "utils"
+  ],
+  "tokens": [
+    "--lm-accent",
+    "--lm-accent-ink",
+    "--lm-danger",
+    "--lm-dur-1",
+    "--lm-ease-in-out",
+    "--lm-ease-snappy",
+    "--lm-line",
+    "--lm-line-strong",
+    "--lm-radius-pill",
+    "--lm-ring",
+    "--lm-shadow-sm",
+    "--lm-surface"
+  ],
+  "cssHelpers": [],
+  "provenance": "Polumix / Synconym",
+  "license": "MIT",
+  "targetPath": "src/components/ui/switch.tsx",
+  "registryFile": "registry/items/switch.json",
+  "files": [
+    {
+      "path": "src/components/ui/switch.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { Switch as SwitchPrimitive } from \"@base-ui/react/switch\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface SwitchProps extends SwitchPrimitive.Root.Props {\n  size?: \"sm\" | \"default\";\n}\n\nfunction Switch({ className, size = \"default\", ...props }: SwitchProps) {\n  return (\n    <SwitchPrimitive.Root\n      data-slot=\"switch\"\n      data-size={size}\n      className={cn(\n        \"group/switch relative inline-flex shrink-0 cursor-pointer items-center rounded-pill border-0 transition-colors duration-[var(--lm-dur-1)] ease-[var(--lm-ease-in-out)] outline-none\",\n        \"after:absolute after:-inset-x-2 after:-inset-y-2\",\n        \"data-[size=default]:h-5 data-[size=default]:w-9 data-[size=sm]:h-4 data-[size=sm]:w-7\",\n        \"data-[checked]:bg-accent data-[unchecked]:bg-line-strong\",\n        \"focus-visible:ring-3 focus-visible:ring-ring\",\n        \"aria-invalid:ring-3 aria-invalid:ring-danger/25\",\n        \"data-[disabled]:pointer-events-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50\",\n        className,\n      )}\n      {...props}\n    >\n      <SwitchPrimitive.Thumb\n        data-slot=\"switch-thumb\"\n        className={cn(\n          \"pointer-events-none block rounded-pill bg-surface shadow-[var(--lm-shadow-sm)] transition-[translate,background-color] duration-[var(--lm-dur-1)] ease-[var(--lm-ease-snappy)]\",\n          \"group-data-[size=default]/switch:size-4 group-data-[size=sm]/switch:size-3\",\n          \"group-data-[size=default]/switch:data-[unchecked]:translate-x-0.5 group-data-[size=default]/switch:data-[checked]:translate-x-[18px]\",\n          \"group-data-[size=sm]/switch:data-[unchecked]:translate-x-0.5 group-data-[size=sm]/switch:data-[checked]:translate-x-3.5\",\n          \"data-[checked]:bg-accent-ink\",\n        )}\n      />\n    </SwitchPrimitive.Root>\n  );\n}\n\nexport { Switch };\n"
+    }
+  ]
+}

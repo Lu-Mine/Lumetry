@@ -1,0 +1,25 @@
+{
+  "name": "motion-provider",
+  "title": "MotionProvider",
+  "batch": "A",
+  "category": "motion",
+  "description": "Synchronizes html[data-motion] preference with MotionConfig reducedMotion.",
+  "dependencies": [
+    "motion"
+  ],
+  "internalDependencies": [
+    "motion-preference"
+  ],
+  "tokens": [],
+  "cssHelpers": [],
+  "provenance": "xLumi / Synconym",
+  "license": "MIT",
+  "targetPath": "src/components/ui/motion-provider.tsx",
+  "registryFile": "registry/items/motion-provider.json",
+  "files": [
+    {
+      "path": "src/components/ui/motion-provider.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { MotionConfig } from \"motion/react\";\nimport {\n  applyMotionMode,\n  readMotionMode,\n  resolveMotionPreference,\n  useDomMotionState,\n  useIsomorphicLayoutEffect,\n  type MotionMode,\n} from \"@/lib/motion-preference\";\n\nexport interface MotionPreferenceContextValue {\n  mode: MotionMode;\n  setMode: (mode: MotionMode) => void;\n  osReduced: boolean;\n  effectiveReduced: boolean;\n}\n\nconst MotionPreferenceContext =\n  React.createContext<MotionPreferenceContextValue | null>(null);\n\nexport interface MotionProviderProps {\n  children: React.ReactNode;\n  defaultMode?: MotionMode;\n  mode?: MotionMode;\n  onModeChange?: (mode: MotionMode) => void;\n  /**\n   * When true, confines the motion preference to this subtree without mutating\n   * `document.documentElement.dataset.motion`. Useful for isolated previews.\n   */\n  scoped?: boolean;\n}\n\nexport function MotionProvider({\n  children,\n  defaultMode,\n  mode: controlledMode,\n  onModeChange,\n  scoped = false,\n}: MotionProviderProps) {\n  const [uncontrolledMode, setUncontrolledMode] = React.useState<MotionMode>(\n    () => defaultMode ?? (scoped ? \"system\" : readMotionMode()),\n  );\n  const mode = controlledMode ?? uncontrolledMode;\n\n  const { osReduced } = useDomMotionState();\n\n  useIsomorphicLayoutEffect(() => {\n    if (scoped) return;\n    const previousMode = readMotionMode();\n    return () => {\n      applyMotionMode(previousMode);\n    };\n  }, [scoped]);\n\n  useIsomorphicLayoutEffect(() => {\n    if (scoped) return;\n    applyMotionMode(mode);\n  }, [mode, scoped]);\n\n  const setMode = React.useCallback(\n    (nextMode: MotionMode) => {\n      if (controlledMode === undefined) {\n        setUncontrolledMode(nextMode);\n      }\n      onModeChange?.(nextMode);\n    },\n    [controlledMode, onModeChange],\n  );\n\n  const effectiveReduced = resolveMotionPreference(mode, osReduced);\n  const reducedMotionProp =\n    mode === \"off\" ? \"always\" : mode === \"on\" ? \"never\" : \"user\";\n\n  const value = React.useMemo<MotionPreferenceContextValue>(\n    () => ({\n      mode,\n      setMode,\n      osReduced,\n      effectiveReduced,\n    }),\n    [mode, setMode, osReduced, effectiveReduced],\n  );\n\n  const content = (\n    <MotionPreferenceContext.Provider value={value}>\n      <MotionConfig reducedMotion={reducedMotionProp}>{children}</MotionConfig>\n    </MotionPreferenceContext.Provider>\n  );\n\n  if (scoped) {\n    return (\n      <div\n        data-slot=\"motion-scope\"\n        data-motion={mode === \"system\" ? undefined : mode}\n      >\n        {content}\n      </div>\n    );\n  }\n\n  return content;\n}\n\nexport function useMotionPreference(): MotionPreferenceContextValue {\n  const ctx = React.useContext(MotionPreferenceContext);\n  const domState = useDomMotionState();\n\n  const fallbackSetMode = React.useCallback((nextMode: MotionMode) => {\n    applyMotionMode(nextMode);\n  }, []);\n\n  if (ctx) return ctx;\n  return {\n    mode: domState.mode,\n    setMode: fallbackSetMode,\n    osReduced: domState.osReduced,\n    effectiveReduced: domState.effectiveReduced,\n  };\n}\n\nexport type { MotionMode };\n"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "lumetry",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lumetry — precision UI tokens, motion semantics, and interaction primitives extracted from Polumix, xLumi, and Synconym.",
+  "license": "MIT",
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @lumetry/showcase dev",
+    "build": "pnpm -r build",
+    "build:packages": "pnpm --filter \"./packages/*\" build",
+    "typecheck": "pnpm build:packages && pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "test": "pnpm build:packages && pnpm -r test"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.0"
+  }
+}

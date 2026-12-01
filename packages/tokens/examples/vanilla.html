@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@lumetry/tokens — Vanilla CSS Consumption Demo</title>
+    <style>
+      @import "../src/base.css";
+      @import "../src/theme-default.css";
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        background: var(--lm-bg);
+        color: var(--lm-ink);
+        font-family: var(--lm-font-sans);
+        line-height: var(--lm-leading-body);
+        transition:
+          background-color var(--lm-dur-2) var(--lm-ease-out),
+          color var(--lm-dur-2) var(--lm-ease-out);
+      }
+
+      .shell {
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 40px 20px 64px;
+      }
+
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .btn {
+        appearance: none;
+        border: 1px solid var(--lm-line-strong);
+        background: var(--lm-surface);
+        color: var(--lm-ink);
+        border-radius: var(--lm-radius-sm);
+        padding: 8px 14px;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        transition:
+          background-color var(--lm-dur-1) var(--lm-ease-snappy),
+          border-color var(--lm-dur-1) var(--lm-ease-snappy);
+      }
+
+      .btn:hover {
+        background: var(--lm-surface-hover);
+      }
+
+      .btn-primary {
+        border-color: transparent;
+        background: var(--lm-accent);
+        color: var(--lm-accent-ink);
+      }
+
+      .btn-primary:hover {
+        background: var(--lm-accent-hover);
+      }
+
+      .card {
+        background: var(--lm-surface);
+        border: 1px solid var(--lm-line);
+        border-radius: var(--lm-radius-lg);
+        box-shadow: var(--lm-shadow-sm);
+        padding: 24px;
+        margin-bottom: 20px;
+      }
+
+      .title {
+        margin: 0 0 6px;
+        font-family: var(--lm-font-display);
+        font-size: 22px;
+        line-height: var(--lm-leading-tight);
+        letter-spacing: var(--lm-track-tight);
+      }
+
+      .subtitle {
+        margin: 0;
+        color: var(--lm-ink-secondary);
+        font-size: 14px;
+      }
+
+      .swatches {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 12px;
+        margin-top: 18px;
+      }
+
+      .swatch {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: var(--lm-radius-md);
+        border: 1px solid var(--lm-line);
+        background: var(--lm-bg-subtle);
+      }
+
+      .chip {
+        width: 24px;
+        height: 24px;
+        border-radius: var(--lm-radius-xs);
+        border: 1px solid var(--lm-line-strong);
+        flex-shrink: 0;
+      }
+
+      .meta {
+        font-family: var(--lm-font-mono);
+        font-size: 12px;
+      }
+
+      .muted {
+        color: var(--lm-muted);
+        font-size: 12px;
+      }
+
+      .motion-track {
+        margin-top: 14px;
+        padding: 6px;
+        border-radius: var(--lm-radius-sm);
+        border: 1px solid var(--lm-line);
+        background: var(--lm-bg-subtle);
+      }
+
+      .motion-box {
+        width: 72px;
+        height: 28px;
+        border-radius: var(--lm-radius-xs);
+        background: var(--lm-accent);
+        color: var(--lm-accent-ink);
+        font-size: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform var(--lm-dur-2) var(--lm-ease-out);
+      }
+
+      .motion-box[data-shifted="true"] {
+        transform: translateX(180px);
+      }
+
+      .status-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 16px;
+      }
+
+      .badge {
+        padding: 4px 10px;
+        border-radius: var(--lm-radius-pill);
+        font-size: 12px;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <div class="toolbar">
+        <div>
+          <h1 class="title">@lumetry/tokens 原生 CSS 验证页</h1>
+          <p class="subtitle">零构建器直连 base.css + theme-default.css（模拟 Synconym 消费方式）</p>
+        </div>
+        <div class="controls">
+          <button id="toggle-theme" type="button" class="btn">切换暗色</button>
+          <button id="toggle-motion" type="button" class="btn">Motion: System</button>
+          <button id="trigger-motion" type="button" class="btn btn-primary">触发位移动效</button>
+        </div>
+      </div>
+
+      <section class="card">
+        <div class="meta">当前读数：<strong id="counter" class="lm-tabular">0128</strong></div>
+        <div class="swatches">
+          <div class="swatch">
+            <span class="chip" style="background: var(--lm-bg)"></span>
+            <div>
+              <div class="meta">--lm-bg</div>
+              <div class="muted">画布底色</div>
+            </div>
+          </div>
+          <div class="swatch">
+            <span class="chip" style="background: var(--lm-surface)"></span>
+            <div>
+              <div class="meta">--lm-surface</div>
+              <div class="muted">卡片表面</div>
+            </div>
+          </div>
+          <div class="swatch">
+            <span class="chip" style="background: var(--lm-accent)"></span>
+            <div>
+              <div class="meta">--lm-accent</div>
+              <div class="muted">主交互色</div>
+            </div>
+          </div>
+          <div class="swatch">
+            <span class="chip" style="background: var(--lm-scrim)"></span>
+            <div>
+              <div class="meta">--lm-scrim</div>
+              <div class="muted">遮罩层色</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-row">
+          <span class="badge" style="background: var(--lm-success-soft); color: var(--lm-success)">Success AA</span>
+          <span class="badge" style="background: var(--lm-warning-soft); color: var(--lm-warning)">Warning AA</span>
+          <span class="badge" style="background: var(--lm-danger-soft); color: var(--lm-danger)">Danger AA</span>
+        </div>
+
+        <div class="motion-track">
+          <div id="motion-box" class="motion-box" data-shifted="false">280ms</div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const root = document.documentElement;
+      const themeBtn = document.getElementById("toggle-theme");
+      const motionBtn = document.getElementById("toggle-motion");
+      const triggerBtn = document.getElementById("trigger-motion");
+      const box = document.getElementById("motion-box");
+      const counter = document.getElementById("counter");
+
+      const motionOrder = ["system", "on", "off"];
+      let motionIndex = 0;
+      let count = 128;
+
+      themeBtn.addEventListener("click", () => {
+        const dark = root.dataset.theme === "dark";
+        root.dataset.theme = dark ? "light" : "dark";
+        themeBtn.textContent = dark ? "切换暗色" : "切换浅色";
+      });
+
+      motionBtn.addEventListener("click", () => {
+        motionIndex = (motionIndex + 1) % motionOrder.length;
+        const mode = motionOrder[motionIndex];
+        if (mode === "system") {
+          delete root.dataset.motion;
+          motionBtn.textContent = "Motion: System";
+        } else {
+          root.dataset.motion = mode;
+          motionBtn.textContent = `Motion: ${mode === "on" ? "On" : "Off"}`;
+        }
+      });
+
+      triggerBtn.addEventListener("click", () => {
+        const next = box.dataset.shifted !== "true";
+        box.dataset.shifted = String(next);
+        count += 17;
+        counter.textContent = String(count).padStart(4, "0");
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "name": "dynamic-word-slot",
+  "title": "DynamicWordSlot",
+  "batch": "C",
+  "category": "motion",
+  "description": "Measured-width inline word switcher with smooth width and cross-fade transitions.",
+  "dependencies": [
+    "motion"
+  ],
+  "internalDependencies": [
+    "utils",
+    "motion-preference"
+  ],
+  "tokens": [
+    "--lm-ease-out"
+  ],
+  "cssHelpers": [],
+  "provenance": "xLumi-ID (rewritten)",
+  "license": "MIT",
+  "targetPath": "src/components/ui/dynamic-word-slot.tsx",
+  "registryFile": "registry/items/dynamic-word-slot.json",
+  "files": [
+    {
+      "path": "src/components/ui/dynamic-word-slot.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { AnimatePresence, motion } from \"motion/react\";\nimport {\n  useEffectiveReducedMotion,\n  useIsomorphicLayoutEffect,\n} from \"@/lib/motion-preference\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface DynamicWordSlotProps\n  extends Omit<React.ComponentPropsWithoutRef<\"span\">, \"children\"> {\n  text: string;\n}\n\nconst WORD_TRANSITION = {\n  duration: 0.24,\n  ease: [0.16, 1, 0.3, 1] as const,\n};\n\nexport function DynamicWordSlot({\n  text,\n  className,\n  ...props\n}: DynamicWordSlotProps) {\n  const reducedMotion = useEffectiveReducedMotion();\n  const measureRef = React.useRef<HTMLSpanElement>(null);\n  const [widthPx, setWidthPx] = React.useState<number | null>(null);\n  const [readyToAnimate, setReadyToAnimate] = React.useState(false);\n  const [textState, setTextState] = React.useState({ text, changeId: 0 });\n\n  if (textState.text !== text) {\n    setTextState({ text, changeId: textState.changeId + 1 });\n  }\n\n  const measureWidth = React.useCallback(() => {\n    const el = measureRef.current;\n    if (!el) return;\n    if ((el.textContent ?? \"\").length === 0) {\n      setWidthPx(0);\n      return;\n    }\n    const next = Math.ceil(el.getBoundingClientRect().width * 10) / 10;\n    if (next > 0) {\n      setWidthPx(next);\n    }\n  }, []);\n\n  useIsomorphicLayoutEffect(() => {\n    if (reducedMotion) {\n      setReadyToAnimate(false);\n      setWidthPx(null);\n      return;\n    }\n    measureWidth();\n  }, [text, reducedMotion, measureWidth]);\n\n  React.useEffect(() => {\n    if (reducedMotion) {\n      setReadyToAnimate(false);\n      return;\n    }\n    let cancelled = false;\n    const rafId = window.requestAnimationFrame(() => {\n      if (!cancelled) {\n        setReadyToAnimate(true);\n      }\n    });\n\n    const el = measureRef.current;\n    let observer: ResizeObserver | null = null;\n    if (el && typeof ResizeObserver !== \"undefined\") {\n      observer = new ResizeObserver(() => {\n        if (!cancelled) {\n          measureWidth();\n        }\n      });\n      observer.observe(el);\n    }\n\n    if (typeof document !== \"undefined\" && document.fonts?.ready) {\n      void document.fonts.ready.then(() => {\n        if (!cancelled) {\n          measureWidth();\n        }\n      });\n    }\n\n    return () => {\n      cancelled = true;\n      window.cancelAnimationFrame(rafId);\n      observer?.disconnect();\n    };\n  }, [reducedMotion, measureWidth]);\n\n  if (reducedMotion) {\n    return (\n      <span\n        data-slot=\"dynamic-word-slot\"\n        className={cn(\"inline-flex items-center whitespace-nowrap\", className)}\n        {...props}\n      >\n        <motion.span\n          key={`${textState.changeId}-${text}`}\n          initial={textState.changeId > 0 ? { opacity: 0 } : false}\n          animate={{ opacity: 1 }}\n          transition={{ duration: 0.15, ease: [0.4, 0, 0.2, 1] }}\n          className=\"inline-block whitespace-nowrap\"\n        >\n          {text}\n        </motion.span>\n      </span>\n    );\n  }\n\n  return (\n    <span\n      data-slot=\"dynamic-word-slot\"\n      className={cn(\"relative inline-flex items-center\", className)}\n      {...props}\n    >\n      <span\n        ref={measureRef}\n        aria-hidden=\"true\"\n        className=\"pointer-events-none invisible absolute top-0 left-0 whitespace-nowrap\"\n      >\n        {text}\n      </span>\n      <span\n        style={widthPx !== null ? { width: `${widthPx}px` } : undefined}\n        className={cn(\n          \"relative inline-grid grid-cols-[minmax(0,1fr)] place-items-center overflow-hidden py-[0.08em] -my-[0.08em] whitespace-nowrap\",\n          readyToAnimate &&\n            \"transition-[width] duration-[240ms] ease-[var(--lm-ease-out)]\",\n        )}\n      >\n        <span\n          aria-hidden=\"true\"\n          className=\"pointer-events-none invisible col-start-1 row-start-1 select-none\"\n        >\n          {\"\\u200B\"}\n        </span>\n        <AnimatePresence mode=\"sync\" initial={false}>\n          <motion.span\n            key={`${textState.changeId}-${text}`}\n            initial={readyToAnimate ? { opacity: 0, y: 4 } : false}\n            animate={{ opacity: 1, y: 0 }}\n            exit={{ opacity: 0, y: -4 }}\n            transition={WORD_TRANSITION}\n            className=\"col-start-1 row-start-1 inline-block whitespace-nowrap\"\n          >\n            {text}\n          </motion.span>\n        </AnimatePresence>\n      </span>\n    </span>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "name": "@lumetry/tokens",
+  "version": "0.1.0",
+  "description": "Framework-agnostic CSS design tokens, motion curves, CJK/Latin typography rhythm, and Tailwind v4 bridge for Lumetry.",
+  "license": "MIT",
+  "author": "Lumine <avencess@outlook.com>",
+  "homepage": "https://lu-mine.github.io/Lumetry/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lu-Mine/Lumetry.git",
+    "directory": "packages/tokens"
+  },
+  "bugs": {
+    "url": "https://github.com/Lu-Mine/Lumetry/issues"
+  },
+  "keywords": [
+    "lumetry",
+    "design-tokens",
+    "css-variables",
+    "tailwindcss",
+    "motion",
+    "typography",
+    "ui"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist",
+    "src/*.css",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": "./src/index.css",
+    "./index.css": "./src/index.css",
+    "./base.css": "./src/base.css",
+    "./theme-default.css": "./src/theme-default.css",
+    "./tailwind.css": "./src/tailwind.css",
+    "./metadata": {
+      "types": "./dist/metadata.d.ts",
+      "import": "./dist/metadata.js"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/tokens.test.mjs",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.0"
+  }
+}

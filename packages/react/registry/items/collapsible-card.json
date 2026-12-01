@@ -1,0 +1,42 @@
+{
+  "name": "collapsible-card",
+  "title": "CollapsibleCard",
+  "batch": "A",
+  "category": "basics",
+  "description": "Expandable card with symmetric pure-CSS height transition.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "internalDependencies": [
+    "utils"
+  ],
+  "tokens": [
+    "--lm-dur-1",
+    "--lm-dur-2",
+    "--lm-ease-in-out",
+    "--lm-ease-snappy",
+    "--lm-ink",
+    "--lm-ink-secondary",
+    "--lm-leading-body",
+    "--lm-line",
+    "--lm-muted",
+    "--lm-radius-lg",
+    "--lm-ring",
+    "--lm-shadow-sm",
+    "--lm-surface",
+    "--lm-surface-hover",
+    "--lm-track-tight"
+  ],
+  "cssHelpers": [],
+  "provenance": "Polumix (rewritten)",
+  "license": "MIT",
+  "targetPath": "src/components/ui/collapsible-card.tsx",
+  "registryFile": "registry/items/collapsible-card.json",
+  "files": [
+    {
+      "path": "src/components/ui/collapsible-card.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentPropsWithRef, ReactNode } from \"react\";\nimport { Collapsible } from \"@base-ui/react/collapsible\";\nimport { ChevronDown } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface CollapsibleCardProps\n  extends Omit<\n    ComponentPropsWithRef<typeof Collapsible.Root>,\n    \"title\" | \"children\" | \"onOpenChange\" | \"className\"\n  > {\n  blockId?: string;\n  title: ReactNode;\n  description?: ReactNode;\n  defaultOpen?: boolean;\n  open?: boolean;\n  onOpenChange?: (open: boolean) => void;\n  className?: string;\n  contentClassName?: string;\n  children: ReactNode;\n}\n\nexport function CollapsibleCard({\n  blockId,\n  title,\n  description,\n  defaultOpen = true,\n  open,\n  onOpenChange,\n  className,\n  contentClassName,\n  children,\n  ...rootProps\n}: CollapsibleCardProps) {\n  const panelId = blockId ? `collapsible-card-panel-${blockId}` : undefined;\n\n  return (\n    <Collapsible.Root\n      defaultOpen={defaultOpen}\n      open={open}\n      onOpenChange={(nextOpen) => onOpenChange?.(nextOpen)}\n      data-source-block-id={blockId}\n      data-slot=\"collapsible-card\"\n      className={cn(\n        \"self-start overflow-hidden rounded-lg border border-line bg-surface text-ink shadow-[var(--lm-shadow-sm)]\",\n        className,\n      )}\n      {...rootProps}\n    >\n      <Collapsible.Trigger className=\"group/trigger flex w-full cursor-pointer items-center justify-between gap-3 px-6 py-4 text-left transition-colors duration-[var(--lm-dur-1)] ease-[var(--lm-ease-snappy)] outline-none hover:bg-surface-hover focus-visible:ring-3 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50\">\n        <div className=\"min-w-0 space-y-0.5\">\n          <div className=\"font-display text-base leading-snug font-semibold tracking-[var(--lm-track-tight)] text-ink\">\n            {title}\n          </div>\n          {description ? (\n            <div className=\"text-sm leading-[var(--lm-leading-body)] text-ink-secondary\">\n              {description}\n            </div>\n          ) : null}\n        </div>\n        <ChevronDown\n          aria-hidden=\"true\"\n          data-slot=\"collapsible-chevron\"\n          className=\"size-4 shrink-0 text-muted transition-transform duration-[var(--lm-dur-2)] ease-[var(--lm-ease-in-out)] group-data-[panel-open]/trigger:rotate-180\"\n        />\n      </Collapsible.Trigger>\n\n      <Collapsible.Panel\n        id={panelId}\n        data-reduced-motion=\"fade\"\n        className=\"h-[var(--collapsible-panel-height)] overflow-hidden transition-[height,opacity] duration-[var(--lm-dur-2)] ease-[var(--lm-ease-in-out)] data-[starting-style]:h-0 data-[starting-style]:opacity-0 data-[ending-style]:h-0 data-[ending-style]:opacity-0\"\n      >\n        <div\n          className={cn(\n            \"border-t border-line px-6 py-4 text-sm leading-[var(--lm-leading-body)] text-ink-secondary\",\n            contentClassName,\n          )}\n        >\n          {children}\n        </div>\n      </Collapsible.Panel>\n    </Collapsible.Root>\n  );\n}\n"
+    }
+  ]
+}

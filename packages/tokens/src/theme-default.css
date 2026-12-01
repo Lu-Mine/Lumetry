@@ -1,0 +1,79 @@
+/* ==========================================================================
+   @lumetry/tokens — Default Color Theme (Decoupled Semantic Slots in oklch)
+   Swap or override these variables to adopt any brand palette without touching
+   geometry, typography rhythm, or motion behavior.
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --lm-bg: oklch(0.985 0.003 90);
+  --lm-bg-subtle: oklch(0.955 0.005 260);
+  --lm-surface: oklch(1 0 0);
+  --lm-surface-hover: oklch(0.975 0.004 260);
+  --lm-popover: oklch(1 0 0);
+  --lm-scrim: oklch(0.145 0.012 264 / 0.42);
+
+  /* Ink / Text */
+  --lm-ink: oklch(0.185 0.014 264);
+  --lm-ink-secondary: oklch(0.415 0.018 264);
+  --lm-muted: oklch(0.525 0.016 264);
+
+  /* Structural Lines */
+  --lm-line: oklch(0.905 0.008 264);
+  --lm-line-strong: oklch(0.81 0.014 264);
+
+  /* Accent (Restrained Architectural Cobalt) */
+  --lm-accent: oklch(0.505 0.205 264);
+  --lm-accent-hover: oklch(0.445 0.215 264);
+  --lm-accent-ink: oklch(0.985 0 0);
+  --lm-accent-soft: oklch(0.945 0.032 264);
+  --lm-ring: oklch(0.505 0.205 264 / 0.45);
+
+  /* Semantic Status */
+  --lm-danger: oklch(0.54 0.215 25);
+  --lm-danger-soft: oklch(0.955 0.025 25);
+  --lm-success: oklch(0.495 0.145 158);
+  --lm-success-soft: oklch(0.955 0.028 158);
+  --lm-warning: oklch(0.545 0.145 68);
+  --lm-warning-soft: oklch(0.96 0.035 72);
+}
+
+.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --lm-bg: oklch(0.142 0.008 264);
+  --lm-bg-subtle: oklch(0.182 0.01 264);
+  --lm-surface: oklch(0.205 0.011 264);
+  --lm-surface-hover: oklch(0.242 0.013 264);
+  --lm-popover: oklch(0.22 0.012 264);
+  --lm-scrim: oklch(0.05 0.008 264 / 0.68);
+
+  /* Ink / Text */
+  --lm-ink: oklch(0.955 0.006 264);
+  --lm-ink-secondary: oklch(0.775 0.012 264);
+  --lm-muted: oklch(0.615 0.014 264);
+
+  /* Structural Lines */
+  --lm-line: oklch(1 0 0 / 0.11);
+  --lm-line-strong: oklch(1 0 0 / 0.21);
+
+  /* Accent */
+  --lm-accent: oklch(0.685 0.175 264);
+  --lm-accent-hover: oklch(0.745 0.155 264);
+  --lm-accent-ink: oklch(0.145 0.01 264);
+  --lm-accent-soft: oklch(0.265 0.065 264);
+  --lm-ring: oklch(0.685 0.175 264 / 0.5);
+
+  /* Semantic Status */
+  --lm-danger: oklch(0.685 0.195 25);
+  --lm-danger-soft: oklch(0.265 0.065 25);
+  --lm-success: oklch(0.695 0.155 158);
+  --lm-success-soft: oklch(0.255 0.055 158);
+  --lm-warning: oklch(0.785 0.145 75);
+  --lm-warning-soft: oklch(0.275 0.055 75);
+}

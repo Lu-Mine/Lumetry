@@ -1,0 +1,47 @@
+{
+  "name": "field",
+  "title": "Field",
+  "batch": "C",
+  "category": "forms",
+  "description": "Form field container, label, description, InlineMessage, and useDeferredValidation hook.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "internalDependencies": [
+    "utils"
+  ],
+  "tokens": [
+    "--lm-accent",
+    "--lm-bg",
+    "--lm-bg-subtle",
+    "--lm-danger",
+    "--lm-dur-1",
+    "--lm-dur-2",
+    "--lm-ease-in-out",
+    "--lm-ease-snappy",
+    "--lm-ink",
+    "--lm-leading-body",
+    "--lm-line",
+    "--lm-line-strong",
+    "--lm-muted",
+    "--lm-radius-md",
+    "--lm-radius-pill",
+    "--lm-ring",
+    "--lm-shadow-sm",
+    "--lm-success",
+    "--lm-surface",
+    "--lm-warning"
+  ],
+  "cssHelpers": [],
+  "provenance": "xLumi-ID + Lumetry",
+  "license": "MIT",
+  "targetPath": "src/components/ui/field.tsx",
+  "registryFile": "registry/items/field.json",
+  "files": [
+    {
+      "path": "src/components/ui/field.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { Field as FieldPrimitive } from \"@base-ui/react/field\";\nimport { AlertTriangle, Check, X } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nfunction Field({ className, ...props }: FieldPrimitive.Root.Props) {\n  return (\n    <FieldPrimitive.Root\n      data-slot=\"field\"\n      className={cn(\"flex w-full flex-col gap-1.5\", className)}\n      {...props}\n    />\n  );\n}\n\nexport interface FieldLabelProps extends FieldPrimitive.Label.Props {\n  required?: boolean;\n}\n\nfunction FieldLabel({\n  className,\n  required = false,\n  children,\n  ...props\n}: FieldLabelProps) {\n  return (\n    <FieldPrimitive.Label\n      data-slot=\"field-label\"\n      className={cn(\n        \"inline-flex items-center gap-1 text-sm font-medium text-ink select-none data-[disabled]:opacity-50\",\n        className,\n      )}\n      {...props}\n    >\n      {children}\n      {required ? (\n        <span aria-hidden=\"true\" className=\"text-danger\">\n          *\n        </span>\n      ) : null}\n    </FieldPrimitive.Label>\n  );\n}\n\nfunction FieldDescription({\n  className,\n  ...props\n}: FieldPrimitive.Description.Props) {\n  return (\n    <FieldPrimitive.Description\n      data-slot=\"field-description\"\n      className={cn(\n        \"text-xs leading-[var(--lm-leading-body)] text-muted\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction FieldControl({ className, ...props }: FieldPrimitive.Control.Props) {\n  return (\n    <FieldPrimitive.Control\n      data-slot=\"field-control\"\n      className={cn(\n        \"h-9 w-full min-w-0 rounded-md border border-line-strong bg-surface px-3 text-sm text-ink shadow-[var(--lm-shadow-sm)] transition-[border-color,box-shadow,background-color] duration-[var(--lm-dur-1)] ease-[var(--lm-ease-snappy)] outline-none placeholder:text-muted focus-visible:border-accent focus-visible:ring-3 focus-visible:ring-ring aria-invalid:border-danger aria-invalid:ring-3 aria-invalid:ring-danger/25 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-bg-subtle disabled:opacity-50\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction FieldError({ className, ...props }: FieldPrimitive.Error.Props) {\n  return (\n    <FieldPrimitive.Error\n      data-slot=\"field-error\"\n      className={cn(\n        \"text-xs leading-[var(--lm-leading-body)] font-medium text-danger\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport type InlineMessageTone = \"error\" | \"success\" | \"warning\" | \"muted\";\n\nexport interface InlineMessageProps {\n  message?: string | null;\n  tone?: InlineMessageTone;\n  centered?: boolean;\n  className?: string;\n}\n\nconst MESSAGE_TONE_CLASS: Record<InlineMessageTone, string> = {\n  error: \"text-danger\",\n  success: \"text-success\",\n  warning: \"text-warning\",\n  muted: \"text-muted\",\n};\n\nfunction InlineMessage({\n  message,\n  tone = \"error\",\n  centered = false,\n  className,\n}: InlineMessageProps) {\n  const open = Boolean(message);\n  const [renderedMessage, setRenderedMessage] = React.useState(message ?? \"\");\n  const [renderedTone, setRenderedTone] = React.useState<InlineMessageTone>(tone);\n\n  if (message && message !== renderedMessage) {\n    setRenderedMessage(message);\n  }\n  if (message && tone !== renderedTone) {\n    setRenderedTone(tone);\n  }\n\n  return (\n    <div\n      data-slot=\"inline-message-collapse\"\n      data-open={open ? \"true\" : \"false\"}\n      aria-hidden={!open || undefined}\n      className={cn(\n        \"grid transition-[grid-template-rows,opacity] duration-[var(--lm-dur-2)] ease-[var(--lm-ease-in-out)]\",\n        open ? \"opacity-100\" : \"pointer-events-none opacity-0\",\n      )}\n      style={{ gridTemplateRows: open ? \"1fr\" : \"0fr\" }}\n    >\n      <div className=\"min-h-0 overflow-hidden\">\n        {renderedMessage ? (\n          <p\n            role={open ? (renderedTone === \"error\" ? \"alert\" : \"status\") : undefined}\n            data-slot=\"inline-message\"\n            data-tone={renderedTone}\n            className={cn(\n              \"mt-1 flex items-center gap-1.5 text-xs leading-[var(--lm-leading-body)] font-medium\",\n              centered && \"justify-center text-center\",\n              MESSAGE_TONE_CLASS[renderedTone],\n              className,\n            )}\n          >\n            {renderedTone === \"success\" ? (\n              <Check className=\"size-3.5 shrink-0\" aria-hidden=\"true\" />\n            ) : renderedTone === \"warning\" ? (\n              <AlertTriangle className=\"size-3.5 shrink-0\" aria-hidden=\"true\" />\n            ) : renderedTone === \"muted\" ? (\n              <span\n                aria-hidden=\"true\"\n                className={cn(\n                  \"size-1.5 shrink-0 rounded-pill bg-current\",\n                  open && \"animate-pulse\",\n                )}\n              />\n            ) : (\n              <X className=\"size-3.5 shrink-0\" aria-hidden=\"true\" />\n            )}\n            <span>{renderedMessage}</span>\n          </p>\n        ) : null}\n      </div>\n    </div>\n  );\n}\n\nexport type ValidationMode = \"blur\" | \"live\";\n\nexport interface UseDeferredValidationOptions {\n  value: string;\n  valid: boolean;\n  mode?: ValidationMode;\n  debounceMs?: number;\n  submitCount?: number;\n  allowEmptyUntilSubmit?: boolean;\n}\n\nexport interface DeferredValidationState {\n  showError: boolean;\n  showSuccess: boolean;\n  isTyping: boolean;\n  onFocus: () => void;\n  onBlur: () => void;\n  onValueChange: () => void;\n  validateNow: () => void;\n  reset: () => void;\n}\n\nfunction useDeferredValidation({\n  value,\n  valid,\n  mode = \"blur\",\n  debounceMs = 650,\n  submitCount = 0,\n  allowEmptyUntilSubmit = true,\n}: UseDeferredValidationOptions): DeferredValidationState {\n  const [dirty, setDirty] = React.useState(false);\n  const [touched, setTouched] = React.useState(false);\n  const [isTyping, setIsTyping] = React.useState(false);\n  const [liveSettled, setLiveSettled] = React.useState(false);\n  const [submittedActive, setSubmittedActive] = React.useState(submitCount > 0);\n  const [prevSubmitCount, setPrevSubmitCount] = React.useState(submitCount);\n\n  if (submitCount !== prevSubmitCount) {\n    setPrevSubmitCount(submitCount);\n    if (submitCount > prevSubmitCount) {\n      setSubmittedActive(true);\n      setTouched(true);\n      setIsTyping(false);\n      setLiveSettled(true);\n    } else if (submitCount === 0) {\n      setSubmittedActive(false);\n    }\n  }\n\n  React.useEffect(() => {\n    if (mode !== \"live\" || !isTyping) return;\n    const timer = setTimeout(() => {\n      setIsTyping(false);\n      setLiveSettled(true);\n    }, debounceMs);\n    return () => clearTimeout(timer);\n  }, [mode, value, isTyping, debounceMs]);\n\n  const onFocus = React.useCallback(() => {}, []);\n\n  const onValueChange = React.useCallback(() => {\n    setDirty(true);\n    setIsTyping(true);\n    setLiveSettled(false);\n  }, []);\n\n  const onBlur = React.useCallback(() => {\n    setIsTyping(false);\n    if (dirty || Boolean(value) || submittedActive) {\n      setTouched(true);\n    }\n  }, [dirty, value, submittedActive]);\n\n  const validateNow = React.useCallback(() => {\n    setIsTyping(false);\n    setTouched(true);\n    setSubmittedActive(true);\n    setLiveSettled(true);\n  }, []);\n\n  const reset = React.useCallback(() => {\n    setDirty(false);\n    setTouched(false);\n    setIsTyping(false);\n    setLiveSettled(false);\n    setSubmittedActive(false);\n  }, []);\n\n  const emptyBlocked = allowEmptyUntilSubmit && !value && !submittedActive;\n  const evaluated =\n    mode === \"live\"\n      ? touched || liveSettled || submittedActive\n      : touched || submittedActive;\n  const showError = !valid && !emptyBlocked && !isTyping && evaluated;\n  const showSuccess = valid && Boolean(value);\n\n  return {\n    showError,\n    showSuccess,\n    isTyping,\n    onFocus,\n    onBlur,\n    onValueChange,\n    validateNow,\n    reset,\n  };\n}\n\nexport {\n  Field,\n  FieldControl,\n  FieldDescription,\n  FieldError,\n  FieldLabel,\n  InlineMessage,\n  useDeferredValidation,\n};\n"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+/* ==========================================================================
+   @lumetry/react — Complete Styles & Tailwind CSS v4 Source Bridge
+   Import this AFTER `@import "tailwindcss";` in Tailwind v4 projects.
+   ========================================================================== */
+
+@import "@lumetry/tokens/index.css";
+@source "./dist";

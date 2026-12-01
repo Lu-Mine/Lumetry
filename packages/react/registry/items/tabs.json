@@ -1,0 +1,44 @@
+{
+  "name": "tabs",
+  "title": "Tabs",
+  "batch": "A",
+  "category": "basics",
+  "description": "Accessible tabs with sliding active indicator and directional panel transitions.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "internalDependencies": [
+    "utils"
+  ],
+  "tokens": [
+    "--lm-accent",
+    "--lm-bg",
+    "--lm-bg-subtle",
+    "--lm-dur-1",
+    "--lm-dur-2",
+    "--lm-ease-out",
+    "--lm-ease-snappy",
+    "--lm-ink",
+    "--lm-ink-secondary",
+    "--lm-line",
+    "--lm-muted",
+    "--lm-radius-md",
+    "--lm-radius-pill",
+    "--lm-radius-sm",
+    "--lm-ring",
+    "--lm-shadow-sm",
+    "--lm-surface"
+  ],
+  "cssHelpers": [],
+  "provenance": "Polumix",
+  "license": "MIT",
+  "targetPath": "src/components/ui/tabs.tsx",
+  "registryFile": "registry/items/tabs.json",
+  "files": [
+    {
+      "path": "src/components/ui/tabs.tsx",
+      "content": "\"use client\";\n\nimport { Tabs as TabsPrimitive } from \"@base-ui/react/tabs\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"@/lib/utils\";\n\nfunction Tabs({\n  className,\n  orientation = \"horizontal\",\n  ...props\n}: TabsPrimitive.Root.Props) {\n  return (\n    <TabsPrimitive.Root\n      data-slot=\"tabs\"\n      orientation={orientation}\n      className={cn(\n        \"group/tabs grid gap-4 overflow-x-clip data-[orientation=horizontal]:grid-cols-1 data-[orientation=vertical]:grid-cols-[auto_1fr] data-[orientation=vertical]:items-start\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nconst tabsListVariants = cva(\n  \"group/tabs-list relative z-0 inline-flex w-fit max-w-full items-center justify-start overflow-hidden rounded-md p-1 text-muted group-data-[orientation=vertical]/tabs:flex-col group-data-[orientation=vertical]/tabs:items-stretch\",\n  {\n    variants: {\n      variant: {\n        default: \"border border-line bg-bg-subtle\",\n        line: \"gap-3 rounded-none border-b border-line bg-transparent p-0 group-data-[orientation=vertical]/tabs:border-r group-data-[orientation=vertical]/tabs:border-b-0\",\n      },\n    },\n    defaultVariants: {\n      variant: \"default\",\n    },\n  },\n);\n\nfunction TabsIndicator({\n  className,\n  renderBeforeHydration = true,\n  ...props\n}: TabsPrimitive.Indicator.Props) {\n  return (\n    <TabsPrimitive.Indicator\n      data-slot=\"tabs-indicator\"\n      renderBeforeHydration={renderBeforeHydration}\n      className={cn(\n        \"pointer-events-none absolute z-0 transition-[translate,width,height] duration-[var(--lm-dur-2)] ease-[var(--lm-ease-snappy)]\",\n        \"group-data-[variant=default]/tabs-list:top-0 group-data-[variant=default]/tabs-list:left-0 group-data-[variant=default]/tabs-list:h-[var(--active-tab-height)] group-data-[variant=default]/tabs-list:w-[var(--active-tab-width)] group-data-[variant=default]/tabs-list:translate-x-[var(--active-tab-left)] group-data-[variant=default]/tabs-list:translate-y-[var(--active-tab-top)] group-data-[variant=default]/tabs-list:rounded-sm group-data-[variant=default]/tabs-list:bg-surface group-data-[variant=default]/tabs-list:shadow-[var(--lm-shadow-sm)]\",\n        \"group-data-[variant=line]/tabs-list:rounded-pill group-data-[variant=line]/tabs-list:bg-accent\",\n        \"group-data-[variant=line]/tabs-list:data-[orientation=horizontal]:bottom-0 group-data-[variant=line]/tabs-list:data-[orientation=horizontal]:left-0 group-data-[variant=line]/tabs-list:data-[orientation=horizontal]:h-0.5 group-data-[variant=line]/tabs-list:data-[orientation=horizontal]:w-[var(--active-tab-width)] group-data-[variant=line]/tabs-list:data-[orientation=horizontal]:translate-x-[var(--active-tab-left)]\",\n        \"group-data-[variant=line]/tabs-list:data-[orientation=vertical]:top-0 group-data-[variant=line]/tabs-list:data-[orientation=vertical]:right-0 group-data-[variant=line]/tabs-list:data-[orientation=vertical]:h-[var(--active-tab-height)] group-data-[variant=line]/tabs-list:data-[orientation=vertical]:w-0.5 group-data-[variant=line]/tabs-list:data-[orientation=vertical]:translate-y-[var(--active-tab-top)]\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction TabsList({\n  className,\n  variant = \"default\",\n  hideIndicator = false,\n  children,\n  ...props\n}: TabsPrimitive.List.Props &\n  VariantProps<typeof tabsListVariants> & {\n    hideIndicator?: boolean;\n  }) {\n  return (\n    <TabsPrimitive.List\n      data-slot=\"tabs-list\"\n      data-variant={variant}\n      className={cn(tabsListVariants({ variant }), className)}\n      {...props}\n    >\n      {children}\n      {!hideIndicator ? <TabsIndicator /> : null}\n    </TabsPrimitive.List>\n  );\n}\n\nfunction TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {\n  return (\n    <TabsPrimitive.Tab\n      data-slot=\"tabs-trigger\"\n      className={cn(\n        \"relative z-[1] inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-sm border border-transparent px-3 py-1.5 text-xs font-medium whitespace-nowrap text-ink-secondary transition-colors duration-[var(--lm-dur-1)] ease-[var(--lm-ease-snappy)] select-none group-data-[orientation=vertical]/tabs:justify-start hover:text-ink focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:text-ink\",\n        \"group-data-[variant=line]/tabs-list:rounded-none group-data-[variant=line]/tabs-list:px-1 group-data-[variant=line]/tabs-list:pb-2.5 group-data-[orientation=vertical]/tabs:group-data-[variant=line]/tabs-list:pr-3 group-data-[orientation=vertical]/tabs:group-data-[variant=line]/tabs-list:pb-1.5\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction TabsContent({ className, ...props }: TabsPrimitive.Panel.Props) {\n  return (\n    <TabsPrimitive.Panel\n      data-slot=\"tabs-content\"\n      data-reduced-motion=\"fade\"\n      className={cn(\n        \"min-w-0 outline-none transition-[opacity,translate] duration-[var(--lm-dur-2)] ease-[var(--lm-ease-out)]\",\n        \"group-data-[orientation=horizontal]/tabs:col-start-1 group-data-[orientation=horizontal]/tabs:row-start-2\",\n        \"group-data-[orientation=vertical]/tabs:col-start-2 group-data-[orientation=vertical]/tabs:row-start-1\",\n        \"data-[starting-style]:opacity-0\",\n        \"data-[starting-style]:data-[activation-direction=right]:translate-x-2\",\n        \"data-[starting-style]:data-[activation-direction=left]:-translate-x-2\",\n        \"data-[starting-style]:data-[activation-direction=down]:translate-y-2\",\n        \"data-[starting-style]:data-[activation-direction=up]:-translate-y-2\",\n        \"data-[ending-style]:pointer-events-none data-[ending-style]:opacity-0\",\n        \"data-[ending-style]:data-[activation-direction=right]:-translate-x-2\",\n        \"data-[ending-style]:data-[activation-direction=left]:translate-x-2\",\n        \"data-[ending-style]:data-[activation-direction=down]:-translate-y-2\",\n        \"data-[ending-style]:data-[activation-direction=up]:translate-y-2\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport {\n  Tabs,\n  TabsList,\n  TabsIndicator,\n  TabsTrigger,\n  TabsContent,\n  tabsListVariants,\n};\n"
+    }
+  ]
+}
