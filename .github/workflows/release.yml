@@ -66,7 +66,18 @@ jobs:
         run: pnpm build:packages
 
       - name: Publish packages to npm (OIDC Trusted Publishing)
-        run: pnpm -r --filter "./packages/*" publish --access public --no-git-checks --provenance
+        shell: bash
+        run: |
+          for dir in packages/tokens packages/motion-core packages/react; do
+            name=$(node -p "require('./${dir}/package.json').name")
+            version=$(node -p "require('./${dir}/package.json').version")
+            if npm view "${name}@${version}" version --registry=https://registry.npmjs.org/ >/dev/null 2>&1; then
+              echo "Skipping ${name}@${version} (already published on npm)"
+            else
+              echo "Publishing ${name}@${version}..."
+              pnpm --filter "${name}" publish --access public --no-git-checks --provenance
+            fi
+          done
 
       - name: Create GitHub Release
         if: github.ref_type == 'tag'
