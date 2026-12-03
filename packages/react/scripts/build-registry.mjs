@@ -82,7 +82,7 @@ const ITEMS = [
     category: "basics",
     source: "src/components/tabs.tsx",
     targetPath: "src/components/ui/tabs.tsx",
-    description: "Accessible tabs with sliding active indicator and directional panel transitions.",
+    description: "Accessible tabs with sliding active indicator, press-and-drag pill scrubbing, and directional panel transitions.",
     dependencies: ["@base-ui/react", "class-variance-authority"],
     internalDependencies: ["utils"],
     provenance: "Polumix",
@@ -612,13 +612,17 @@ for (const item of ITEMS) {
   );
 }
 
+const pkgVersion = JSON.parse(
+  readFileSync(resolve(pkgRoot, "package.json"), "utf8"),
+).version;
+
 writeFileSync(
   resolve(registryDir, "index.json"),
   JSON.stringify(
     {
       $schema: "https://lumetry.dev/schema/registry-v1.json",
       name: "@lumetry/react",
-      version: "0.1.0",
+      version: pkgVersion,
       items: manifestItems,
     },
     null,
@@ -631,7 +635,7 @@ writeFileSync(
   resolve(registryDir, "bundle.json"),
   JSON.stringify(
     {
-      version: "0.1.0",
+      version: pkgVersion,
       items: bundle,
     },
     null,

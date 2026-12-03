@@ -159,6 +159,231 @@ describe("Batch A primitives", () => {
     });
   });
 
+  it("Tabs segmented default variant supports press-and-drag scrubbing across tabs", async () => {
+    const onValueChange = vi.fn();
+    render(
+      <Tabs defaultValue="a" onValueChange={onValueChange}>
+        <TabsList>
+          <TabsTrigger value="a">Tab A</TabsTrigger>
+          <TabsTrigger value="b">Tab B</TabsTrigger>
+          <TabsTrigger value="c">Tab C</TabsTrigger>
+        </TabsList>
+        <TabsContent value="a">Panel A</TabsContent>
+        <TabsContent value="b">Panel B</TabsContent>
+        <TabsContent value="c">Panel C</TabsContent>
+      </Tabs>,
+    );
+
+    const list = document.querySelector<HTMLElement>('[data-slot="tabs-list"]')!;
+    const tabA = screen.getByRole("tab", { name: "Tab A" });
+    const tabB = screen.getByRole("tab", { name: "Tab B" });
+    const tabC = screen.getByRole("tab", { name: "Tab C" });
+
+    const mockRect = (
+      el: HTMLElement,
+      left: number,
+      top: number,
+      width: number,
+      height: number,
+    ) => {
+      el.getBoundingClientRect = () =>
+        ({
+          left,
+          top,
+          right: left + width,
+          bottom: top + height,
+          width,
+          height,
+          x: left,
+          y: top,
+          toJSON: () => ({}),
+        }) as DOMRect;
+    };
+
+    mockRect(list, 0, 0, 268, 40);
+    mockRect(tabA, 4, 4, 60, 32);
+    mockRect(tabB, 64, 4, 120, 32);
+    mockRect(tabC, 184, 4, 80, 32);
+
+    expect(list).toHaveAttribute("data-draggable", "true");
+
+    const dispatchPointer = (
+      target: Document | Node | Element | Window,
+      type: string,
+      init: { clientX: number; clientY: number; pointerId?: number; button?: number },
+    ) => {
+      const ev = new MouseEvent(type, {
+        bubbles: true,
+        cancelable: true,
+        button: init.button ?? 0,
+        clientX: init.clientX,
+        clientY: init.clientY,
+      });
+      Object.defineProperty(ev, "pointerId", { value: init.pointerId ?? 1 });
+      Object.defineProperty(ev, "pointerType", { value: "mouse" });
+      fireEvent(target, ev);
+    };
+
+    // Start grabbing middle of Tab A (left=4, width=60 -> center=34)
+    dispatchPointer(tabA, "pointerdown", { clientX: 34, clientY: 20 });
+
+    // Micro movement within threshold does not enter drag mode
+    dispatchPointer(window, "pointermove", { clientX: 36, clientY: 20 });
+    expect(list).not.toHaveAttribute("data-dragging");
+
+    // Drag halfway between Tab A (anchor=34) and Tab B (anchor=124): x=79 -> t=0.5
+    dispatchPointer(window, "pointermove", { clientX: 79, clientY: 20 });
+    expect(list).toHaveAttribute("data-dragging", "true");
+    expect(tabB).toHaveAttribute("data-drag-target", "true");
+    expect(parseFloat(list.style.getPropertyValue("--tabs-drag-width"))).toBeCloseTo(
+      90,
+      1,
+    );
+    expect(onValueChange).not.toHaveBeenCalled();
+
+    // Drag over Tab C (center=224) and release
+    dispatchPointer(window, "pointermove", { clientX: 224, clientY: 20 });
+    expect(tabB).not.toHaveAttribute("data-drag-target");
+    expect(tabC).toHaveAttribute("data-drag-target", "true");
+
+    dispatchPointer(window, "pointerup", { clientX: 224, clientY: 20 });
+    expect(tabC).toHaveAttribute("data-active");
+    expect(screen.getByText("Panel C")).toBeVisible();
+    expect(onValueChange).toHaveBeenCalledTimes(1);
+    expect(onValueChange.mock.calls[0]?.[0]).toBe("c");
+    expect(list).not.toHaveAttribute("data-dragging");
+    expect(tabC).not.toHaveAttribute("data-drag-target");
+    expect(list.style.getPropertyValue("--tabs-drag-left")).toBe("");
+
+    // A trailing synthetic click on Tab A immediately after drag release is suppressed
+    fireEvent.click(tabA);
+    expect(tabC).toHaveAttribute("data-active");
+    expect(onValueChange).toHaveBeenCalledTimes(1);
+  });
+
+  it("Tabs drag respects pointercancel, disabled tabs, line variant default, and vertical orientation", () => {
+    const onHorizontalChange = vi.fn();
+    const { unmount } = render(
+      <Tabs defaultValue="a" onValueChange={onHorizontalChange}>
+        <TabsList>
+          <TabsTrigger value="a">Tab A</TabsTrigger>
+          <TabsTrigger value="b" disabled>
+            Tab B
+          </TabsTrigger>
+          <TabsTrigger value="c">Tab C</TabsTrigger>
+        </TabsList>
+      </Tabs>,
+    );
+
+    const list = document.querySelector<HTMLElement>('[data-slot="tabs-list"]')!;
+    const tabA = screen.getByRole("tab", { name: "Tab A" });
+    const tabC = screen.getByRole("tab", { name: "Tab C" });
+
+    const mockRect = (
+      el: HTMLElement,
+      left: number,
+      top: number,
+      width: number,
+      height: number,
+    ) => {
+      el.getBoundingClientRect = () =>
+        ({
+          left,
+          top,
+          right: left + width,
+          bottom: top + height,
+          width,
+          height,
+          x: left,
+          y: top,
+          toJSON: () => ({}),
+        }) as DOMRect;
+    };
+
+    mockRect(list, 0, 0, 248, 40);
+    mockRect(tabA, 4, 4, 80, 32);
+    mockRect(tabC, 164, 4, 80, 32);
+
+    const dispatchPointer = (
+      target: Document | Node | Element | Window,
+      type: string,
+      clientX: number,
+      clientY: number,
+    ) => {
+      const ev = new MouseEvent(type, {
+        bubbles: true,
+        cancelable: true,
+        button: 0,
+        clientX,
+        clientY,
+      });
+      Object.defineProperty(ev, "pointerId", { value: 2 });
+      Object.defineProperty(ev, "pointerType", { value: "mouse" });
+      fireEvent(target, ev);
+    };
+
+    // pointercancel aborts drag cleanly without switching
+    dispatchPointer(tabA, "pointerdown", 44, 20);
+    dispatchPointer(window, "pointermove", 204, 20);
+    expect(list).toHaveAttribute("data-dragging", "true");
+    expect(tabC).toHaveAttribute("data-drag-target", "true");
+    dispatchPointer(window, "pointercancel", 204, 20);
+    expect(list).not.toHaveAttribute("data-dragging");
+    expect(tabA).toHaveAttribute("data-active");
+    expect(onHorizontalChange).not.toHaveBeenCalled();
+
+    unmount();
+
+    // Line variant has drag disabled by default
+    render(
+      <Tabs defaultValue="a">
+        <TabsList variant="line">
+          <TabsTrigger value="a">Line A</TabsTrigger>
+          <TabsTrigger value="b">Line B</TabsTrigger>
+        </TabsList>
+      </Tabs>,
+    );
+    expect(
+      document.querySelector('[data-slot="tabs-list"]'),
+    ).not.toHaveAttribute("data-draggable");
+    cleanupVertical();
+
+    function cleanupVertical() {
+      const onVerticalChange = vi.fn();
+      render(
+        <Tabs
+          defaultValue="top"
+          orientation="vertical"
+          onValueChange={onVerticalChange}
+        >
+          <TabsList>
+            <TabsTrigger value="top">Top</TabsTrigger>
+            <TabsTrigger value="bottom">Bottom</TabsTrigger>
+          </TabsList>
+        </Tabs>,
+      );
+
+      const lists = document.querySelectorAll<HTMLElement>(
+        '[data-slot="tabs-list"]',
+      );
+      const vList = lists[lists.length - 1]!;
+      const topTab = screen.getByRole("tab", { name: "Top" });
+      const bottomTab = screen.getByRole("tab", { name: "Bottom" });
+
+      mockRect(vList, 0, 0, 120, 88);
+      mockRect(topTab, 4, 4, 112, 40);
+      mockRect(bottomTab, 4, 44, 112, 40);
+
+      dispatchPointer(topTab, "pointerdown", 60, 24);
+      dispatchPointer(window, "pointermove", 60, 64);
+      expect(vList).toHaveAttribute("data-dragging", "true");
+      expect(bottomTab).toHaveAttribute("data-drag-target", "true");
+      dispatchPointer(window, "pointerup", 60, 64);
+      expect(bottomTab).toHaveAttribute("data-active");
+      expect(onVerticalChange).toHaveBeenCalledTimes(1);
+    }
+  });
+
   it("CollapsibleCard expands and collapses on trigger click", async () => {
     const user = userEvent.setup();
     render(

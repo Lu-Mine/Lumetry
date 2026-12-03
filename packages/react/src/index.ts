@@ -24,6 +24,7 @@ export {
   TabsTrigger,
   TabsContent,
   tabsListVariants,
+  type TabsListProps,
 } from "./components/tabs";
 export {
   CollapsibleCard,
