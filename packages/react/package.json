@@ -1,6 +1,6 @@
 {
   "name": "@lumetry/react",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Lumetry React 19 UI primitives & interaction components built on @base-ui/react, motion/react, and @lumetry/tokens.",
   "license": "MIT",
   "author": "Lumine <avencess@outlook.com>",

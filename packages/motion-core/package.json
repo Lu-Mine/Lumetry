@@ -1,6 +1,6 @@
 {
   "name": "@lumetry/motion-core",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Zero-dependency ESM behavioral motion kernel extracted from Synconym & xLumi: scene motion classification, hierarchical nav history, and motion preference resolution.",
   "license": "MIT",
   "author": "Lumine <avencess@outlook.com>",

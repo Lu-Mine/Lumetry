@@ -1,6 +1,6 @@
 {
   "name": "lumetry",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Lumetry — precision UI tokens, motion semantics, and interaction primitives extracted from Polumix, xLumi, and Synconym.",
   "license": "MIT",
