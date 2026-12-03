@@ -84,11 +84,10 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
             style={{
               opacity: showSpotlight ? 1 : 0,
               background: `radial-gradient(${spotlightRadius}px circle at var(--lm-spot-x, 50%) var(--lm-spot-y, 50%), var(--lm-accent), transparent 78%)`,
-              mask: "linear-gradient(rgb(0 0 0) 0 0) content-box, linear-gradient(rgb(0 0 0) 0 0)",
-              maskComposite: "exclude",
               WebkitMask:
                 "linear-gradient(rgb(0 0 0) 0 0) content-box, linear-gradient(rgb(0 0 0) 0 0)",
               WebkitMaskComposite: "xor",
+              mask: "linear-gradient(rgb(0 0 0) 0 0) content-box exclude, linear-gradient(rgb(0 0 0) 0 0)",
             }}
           />
         ) : null}
