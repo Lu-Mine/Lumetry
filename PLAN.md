@@ -63,6 +63,7 @@
 - [x] 提供源码 Registry 清单，支持包引入与源码拷贝两种消费方式；每个组件均需通过单元交互测试与浏览器实拍。
 
 ### M4 — 源项目回迁验证（Dogfooding）
-- [ ] **`Synconym`**：保留 AGPL-3.0 与原视觉，接入 `@lumetry/tokens/base.css` 与 `@lumetry/motion-core`，跑通 `npm test`。
-- [ ] **`xLumi`**：升级 Tailwind v4，保留深空暖金主题变量，接入 `@lumetry/tokens` 与 `@lumetry/react` 并跑通 E2E。
-- [ ] **`Polumix`**：先通过 CSS 变量桥接复用规范与兼容组件；后续随框架升级再全量切换。
+- [x] **`Synconym`**：保留 AGPL-3.0 与原视觉，接入 `@lumetry/tokens/base.css` 与 `@lumetry/motion-core`，跑通 `npm test`。
+- [x] **`xLumi`**：升级 Tailwind v4，保留深空暖金主题变量，接入 `@lumetry/tokens` 与 `@lumetry/react` 并跑通 E2E。
+- [x] **`Polumix`**：先通过 CSS 变量桥接复用规范与兼容组件；后续随框架升级再全量切换。
+- [x] **延伸站点落地（`ETScaper` / `Orrery` / `xLumi-ID`）**：三站均已完成 Lumetry 设计语言与交互升级、Playwright 实测验证并上线生产环境。
