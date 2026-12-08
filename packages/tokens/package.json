@@ -1,6 +1,6 @@
 {
   "name": "@lumetry/tokens",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Framework-agnostic CSS design tokens, motion curves, CJK/Latin typography rhythm, and Tailwind v4 bridge for Lumetry.",
   "license": "MIT",
   "author": "Lumine <avencess@outlook.com>",
