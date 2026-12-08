@@ -444,6 +444,19 @@ const ITEMS = [
     provenance: "Lumetry",
     license: "MIT",
   },
+  {
+    name: "audio-bar",
+    title: "AudioBar",
+    batch: "D",
+    category: "basics",
+    source: "src/components/audio-bar.tsx",
+    targetPath: "src/components/ui/audio-bar.tsx",
+    description: "Configurable accessible audio player with replay, seekable progress, and selectable playback rates.",
+    dependencies: ["lucide-react"],
+    internalDependencies: ["utils", "button"],
+    provenance: "Lumetry",
+    license: "MIT",
+  },
 ];
 
 const RUNTIME_VAR_EXCLUSIONS = new Set(["--lm-spot-x", "--lm-spot-y"]);

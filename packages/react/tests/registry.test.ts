@@ -7,7 +7,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const pkgRoot = resolve(here, "..");
 
 describe("@lumetry/react copy-paste registry", () => {
-  it("contains utils plus all Batch A, B & C components with clean imports", () => {
+  it("contains the published components and helpers with clean imports", () => {
     const indexPath = resolve(pkgRoot, "registry/index.json");
     expect(existsSync(indexPath)).toBe(true);
 
@@ -55,6 +55,7 @@ describe("@lumetry/react copy-paste registry", () => {
       "directory-nav",
       "table-of-contents",
       "showcase-card",
+      "audio-bar",
     ]);
 
     for (const entry of manifest.items) {

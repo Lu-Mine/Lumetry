@@ -57,6 +57,10 @@
     },
     "./registry": "./registry/index.json",
     "./registry/bundle": "./registry/bundle.json",
+    "./audio-bar": {
+      "types": "./dist/components/audio-bar.d.ts",
+      "import": "./dist/components/audio-bar.js"
+    },
     "./button": {
       "types": "./dist/components/button.d.ts",
       "import": "./dist/components/button.js"

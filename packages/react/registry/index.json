@@ -1142,6 +1142,46 @@
       "license": "MIT",
       "targetPath": "src/components/ui/showcase-card.tsx",
       "registryFile": "registry/items/showcase-card.json"
+    },
+    {
+      "name": "audio-bar",
+      "title": "AudioBar",
+      "batch": "D",
+      "category": "basics",
+      "description": "Configurable accessible audio player with replay, seekable progress, and selectable playback rates.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "internalDependencies": [
+        "utils",
+        "button"
+      ],
+      "tokens": [
+        "--lm-accent",
+        "--lm-bg",
+        "--lm-bg-subtle",
+        "--lm-danger",
+        "--lm-dur-1",
+        "--lm-ease-snappy",
+        "--lm-ink",
+        "--lm-ink-secondary",
+        "--lm-line",
+        "--lm-line-strong",
+        "--lm-muted",
+        "--lm-radius-lg",
+        "--lm-radius-pill",
+        "--lm-radius-sm",
+        "--lm-ring",
+        "--lm-surface",
+        "--lm-surface-hover"
+      ],
+      "cssHelpers": [
+        "lm-tabular"
+      ],
+      "provenance": "Lumetry",
+      "license": "MIT",
+      "targetPath": "src/components/ui/audio-bar.tsx",
+      "registryFile": "registry/items/audio-bar.json"
     }
   ]
 }

@@ -46,6 +46,17 @@ export const CATALOG_CATEGORIES: readonly CatalogCategory[] = [
 export const CATALOG_ITEMS: readonly CatalogItemMeta[] = [
   // Basics
   {
+    id: "audio-bar",
+    name: "AudioBar",
+    label: "音频播放器",
+    category: "basics",
+    summary: "可配置标题、重播、进度拖动与播放倍速的音频控制条",
+    note: "可分别启用标题、播放结束重播按钮、进度显示与拖拽、播放倍速档位",
+    registryKey: "audio-bar",
+    keywords: ["audio", "audiobar", "player", "音频", "播放器", "播放条", "进度条", "倍速", "重播"],
+    useCases: ["音频播放控制", "语音试听", "可调倍速音频", "录音播放条"],
+  },
+  {
     id: "button",
     name: "Button",
     label: "按钮",

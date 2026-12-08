@@ -12,6 +12,7 @@ import {
   TextCursorInput,
 } from "lucide-react";
 import {
+  AudioBar,
   Badge,
   Button,
   Card,
@@ -1120,9 +1121,74 @@ function ShowcaseCardDemo({ accent }: { accent: AccentPresetId }) {
   );
 }
 
+const AUDIO_BAR_DEMO_SRC = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/audio/audio-bar-demo.mp3`;
+
+function AudioBarDemo({ accent }: { accent: AccentPresetId }) {
+  const [showTitle, setShowTitle] = React.useState(true);
+  const [showReplay, setShowReplay] = React.useState(true);
+  const [showProgress, setShowProgress] = React.useState(true);
+  const [allowSeek, setAllowSeek] = React.useState(true);
+  const [showPlaybackRate, setShowPlaybackRate] = React.useState(true);
+  const usageCode = [
+    'import { AudioBar } from "@lumetry/react";',
+    "",
+    "<AudioBar",
+    '  src="/audio/audio-bar-demo.mp3"',
+    '  title="八秒试听"',
+    `  showTitle={${showTitle}}`,
+    `  showReplay={${showReplay}}`,
+    `  showProgress={${showProgress}}`,
+    `  allowSeek={${allowSeek}}`,
+    `  showPlaybackRate={${showPlaybackRate}}`,
+    "/>",
+  ].join("\\n");
+
+  return (
+    <ComponentShowcaseCard
+      {...getMeta("audio-bar")}
+      accent={accent}
+      usageCode={usageCode}
+      controls={
+        <>
+          {([
+            [showTitle, setShowTitle, "标题"],
+            [showReplay, setShowReplay, "重播"],
+            [showProgress, setShowProgress, "进度条"],
+            [allowSeek, setAllowSeek, "拖拽进度"],
+            [showPlaybackRate, setShowPlaybackRate, "倍速"],
+          ] as const).map(([checked, onCheckedChange, label]) => (
+            <ControlGroup key={label} label={label}>
+              <Switch
+                size="sm"
+                checked={checked}
+                onCheckedChange={onCheckedChange}
+                aria-label={label}
+                disabled={label === "拖拽进度" && !showProgress}
+              />
+            </ControlGroup>
+          ))}
+        </>
+      }
+    >
+      <div className="mx-auto w-full max-w-xl">
+        <AudioBar
+          src={AUDIO_BAR_DEMO_SRC}
+          title="八秒试听"
+          showTitle={showTitle}
+          showReplay={showReplay}
+          showProgress={showProgress}
+          allowSeek={allowSeek}
+          showPlaybackRate={showPlaybackRate}
+        />
+      </div>
+    </ComponentShowcaseCard>
+  );
+}
+
 export function BasicsDemos({ accent, visibleIds }: BasicsDemosProps) {
   return (
     <>
+      {visibleIds.has("audio-bar") ? <AudioBarDemo accent={accent} /> : null}
       {visibleIds.has("button") ? <ButtonDemo accent={accent} /> : null}
       {visibleIds.has("badge") ? <BadgeDemo accent={accent} /> : null}
       {visibleIds.has("card") ? <CardDemo accent={accent} /> : null}

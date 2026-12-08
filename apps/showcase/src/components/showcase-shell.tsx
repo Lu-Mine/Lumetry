@@ -5,6 +5,7 @@ import { useTheme } from "next-themes";
 import {
   AlignLeft,
   AppWindow,
+  AudioLines,
   Bell,
   Blocks,
   Check,
@@ -120,6 +121,7 @@ const CATEGORY_ICONS: Record<CatalogCategoryId, React.ReactNode> = {
 };
 
 const ITEM_ICONS: Record<string, React.ReactNode> = {
+  "audio-bar": <AudioLines aria-hidden="true" />,
   button: <MousePointerClick aria-hidden="true" />,
   badge: <Tag aria-hidden="true" />,
   card: <Square aria-hidden="true" />,

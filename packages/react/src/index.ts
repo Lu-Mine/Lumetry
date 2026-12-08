@@ -7,6 +7,12 @@ export {
   useEffectiveReducedMotion,
 } from "./lib/motion-preference";
 
+export {
+  AudioBar,
+  AUDIO_PLAYBACK_RATES,
+  type AudioBarProps,
+  type AudioPlaybackRate,
+} from "./components/audio-bar";
 export { Button, buttonVariants, type ButtonProps } from "./components/button";
 export { Badge, badgeVariants, type BadgeProps } from "./components/badge";
 export {
