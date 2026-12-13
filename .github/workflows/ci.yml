@@ -17,6 +17,8 @@ jobs:
   verify:
     runs-on: luxor-ubuntu-medium-4c-8g
     timeout-minutes: 20
+    # 自托管 runner 不接 fork 的 PR：避免陌生人代码跑进 Luxor 账号，也让外部 PR 不至于卡在排队。
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
     steps:
       - name: Checkout
         uses: actions/checkout@v4
