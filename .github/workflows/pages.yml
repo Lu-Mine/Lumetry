@@ -5,8 +5,6 @@
 name: Deploy Showcase to GitHub Pages
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -20,6 +18,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: luxor-ubuntu-medium-4c-8g
     timeout-minutes: 15
     steps:
