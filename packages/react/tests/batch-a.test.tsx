@@ -546,8 +546,16 @@ describe("Batch A primitives", () => {
     const popup = document.querySelector('[data-slot="dialog-content"]');
     expect(popup).toHaveAttribute("data-responsive", "true");
 
-    fireEvent.keyDown(document, { key: "Escape" });
+    await user.keyboard("{Escape}");
+    await waitFor(() => {
+      expect(screen.queryByText("确认操作")).not.toBeInTheDocument();
+    });
+
+    await user.click(screen.getByRole("button", { name: "打开弹窗" }));
+    expect(screen.getByText("确认操作")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "关闭" }));
-    expect(screen.queryByText("确认操作")).not.toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.queryByText("确认操作")).not.toBeInTheDocument();
+    });
   });
 });
